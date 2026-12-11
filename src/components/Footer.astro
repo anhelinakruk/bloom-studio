@@ -1,4 +1,5 @@
 ---
+import Logo from "./Logo.astro";
 import { link } from "../data/link";
 import { studio } from "../data/studio";
 import { navLinks } from "../data/nav";
@@ -12,8 +13,7 @@ const year = new Date().getFullYear();
 <footer class="footer">
   <div class="container columns">
     <div class="column">
-      <span class="logo-name">BLOOM</span>
-      <span class="logo-tagline">studio by Dayana</span>
+      <span class="footer-logo"><Logo height="52px" /></span>
       <span class="address">{address.street}, {address.town}</span>
       <a href={studio.phoneHref}>{studio.phone}</a>
       <a href={studio.emailHref}>{studio.email}</a>
@@ -106,17 +106,9 @@ const year = new Date().getFullYear();
     font-size: 14px;
   }
 
-  .logo-name {
-    font-family: var(--font-heading);
-    font-size: 28px;
-    letter-spacing: 0.16em;
-    line-height: 1;
-    color: var(--color-text);
-  }
-
-  .logo-tagline {
-    font-family: var(--font-heading);
-    font-style: italic;
+  .footer-logo {
+    display: flex;
+    color: var(--color-logo);
   }
 
   .address {

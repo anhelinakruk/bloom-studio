@@ -13,7 +13,7 @@ import barrePhoto from "../images/dayana-basia-barre.jpg";
 import reformerPhoto from "../images/dayana-na-reformerze.jpg";
 import stretchingPhoto from "../images/basia-cwiczy-na-macie.jpg";
 import eveningPhoto from "../images/reformery-przy-lampkach.jpg";
-import roomPhoto from "../images/sala-z-matami.jpg";
+import ballPhoto from "../images/pilka-przy-drazku.jpg";
 
 /** A class shows either a real photo or a placeholder naming the one still missing */
 /**
@@ -39,8 +39,8 @@ export const pregnancyPilates = {
   name: "Pilates dla kobiet w ciąży",
   who: "Treningi indywidualne",
   text: "Indywidualne treningi pilatesu dla przyszłych mam, które chcą zadbać o ruch i dobre samopoczucie w czasie ciąży.",
-  photo: roomPhoto,
-  alt: "Sala Bloom Studio z matami i sprzętem do pilatesu.",
+  photo: ballPhoto,
+  alt: "Stopa w skarpetce opiera się na różowej piłce do pilatesu, obok mata i drążek.",
 } satisfies ClassItem;
 
 export const reformerClass = {

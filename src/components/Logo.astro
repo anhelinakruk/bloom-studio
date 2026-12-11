@@ -1,0 +1,32 @@
+---
+import logoMask from "../images/logo-bloom-maska.png";
+
+/**
+ * The studio's logo, drawn in the current text colour.
+ *
+ * The PNG is only a shape (cut from the client's logo file), used as a mask,
+ * so one file serves every colour: brand brown on cream, white on the hero
+ * photo. Set `color` on a parent and the size with `height`.
+ */
+interface Props {
+  height: string;
+}
+
+const { height } = Astro.props;
+---
+
+<span
+  class="logo-mark"
+  role="img"
+  aria-label="Bloom Studio by Dayana"
+  style={`--logo-mask: url(${logoMask.src}); height: ${height}`}></span>
+
+<style>
+  .logo-mark {
+    display: block;
+    aspect-ratio: 750 / 230;
+    background-color: currentColor;
+    -webkit-mask: var(--logo-mask) center / contain no-repeat;
+    mask: var(--logo-mask) center / contain no-repeat;
+  }
+</style>

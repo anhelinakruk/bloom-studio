@@ -3,6 +3,7 @@ import { link, pagePath } from "../data/link";
 import { studio } from "../data/studio";
 import { navLinks, navMenu } from "../data/nav";
 import Button from "./Button.astro";
+import Logo from "./Logo.astro";
 
 interface Props {
   overlay?: boolean;
@@ -18,8 +19,7 @@ const current = (href: string) => (path === href ? "page" : undefined);
 <header class="header">
   <div class="container top-bar">
     <a href={link("/")} class="logo">
-      <span class="logo-name">BLOOM</span>
-      <span class="logo-tagline">studio by Dayana</span>
+      <Logo height="44px" />
     </a>
 
     <nav class="nav" aria-label="Menu główne">
@@ -181,10 +181,6 @@ const current = (href: string) => (path === href ? "page" : undefined);
     color: #fff;
   }
 
-  .at-top .logo-tagline {
-    color: rgb(255 255 255 / 85%);
-  }
-
   /* White outline on the photo, like the hero's "Zadzwoń" button */
   .at-top .menu-button {
     border-color: #fff;
@@ -198,7 +194,6 @@ const current = (href: string) => (path === href ? "page" : undefined);
 
   .logo,
   .nav-link,
-  .logo-tagline,
   .menu-button {
     transition:
       color 0.3s ease,
@@ -217,24 +212,8 @@ const current = (href: string) => (path === href ? "page" : undefined);
 
   .logo {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    line-height: 1;
-    text-decoration: none;
-  }
-
-  .logo-name {
-    font-family: var(--font-heading);
-    font-size: 28px;
-    letter-spacing: 0.16em;
-  }
-
-  .logo-tagline {
-    margin-top: 3px;
-    font-family: var(--font-heading);
-    font-style: italic;
-    font-size: 13px;
-    color: var(--color-text-subtle);
+    flex-shrink: 0;
+    color: var(--color-logo);
   }
 
   .nav {

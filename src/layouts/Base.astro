@@ -31,6 +31,17 @@ const FONTS_URL =
     <!-- crossorigin is required here, otherwise the font files are fetched twice -->
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href={FONTS_URL} />
+
+    {/*
+      Turns on the scroll animations before the first paint, so nothing
+      flashes visible and then hides. Without JavaScript, or with reduced
+      motion, the class is never set and everything simply shows.
+    */}
+    <script is:inline>
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("motion");
+      }
+    </script>
   </head>
 
   <body>
@@ -40,5 +51,77 @@ const FONTS_URL =
     </main>
     <Footer />
     <MobileBar />
+
+    <script>
+      /*
+        Scroll reveal: headings, cards and photos ease up into place as they
+        enter the screen. Items that sit side by side come in one after
+        another (a short stagger), capped so a long row never lags.
+      */
+      const REVEAL = [
+        "main h2",
+        ".section-head",
+        ".page-head > *",
+        ".intro-text > *",
+        ".intro-photo",
+        ".split-photo",
+        ".split-text > *",
+        ".fact",
+        ".step",
+        ".card",
+        ".class-row",
+        ".teacher",
+        ".profile-photo",
+        ".profile-text",
+        ".certificate-list",
+        ".value",
+        ".audience",
+        ".tool",
+        ".gallery-item",
+        ".event",
+        ".news",
+        ".past-row",
+        ".day",
+        ".channels",
+        ".ask-form",
+        ".map",
+        ".building",
+        ".extra-card",
+        ".quote-card",
+        ".person-card",
+        ".invite",
+        ".faq-list",
+        ".info-block",
+        ".review-card",
+        ".foundation > *",
+        ".registry",
+      ].join(",");
+
+      if (document.documentElement.classList.contains("motion")) {
+        const items = [...document.querySelectorAll<HTMLElement>(REVEAL)].filter(
+          // The hero has its own entrance; nested matches would double up
+          (el) => !el.closest(".hero") && !el.parentElement?.closest("[data-reveal]"),
+        );
+
+        for (const el of items) {
+          el.dataset.reveal = "";
+          const siblings = [...(el.parentElement?.children ?? [])].filter((s) => items.includes(s as HTMLElement));
+          const index = Math.min(siblings.indexOf(el), 4);
+          if (index > 0) el.style.setProperty("--reveal-delay", `${index * 90}ms`);
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add("is-revealed");
+              observer.unobserve(entry.target);
+            }
+          },
+          { rootMargin: "0px 0px -8% 0px" },
+        );
+        items.forEach((el) => observer.observe(el));
+      }
+    </script>
   </body>
 </html>

@@ -14,6 +14,7 @@
 /* Menu links jump to sections; keep their headings clear of the sticky header */
 html {
   scroll-padding-top: var(--header-height);
+  scroll-behavior: smooth;
 }
 
 body {
@@ -192,6 +193,62 @@ summary::-webkit-details-marker {
 @media (max-width: 760px) {
   .desktop-only {
     display: none !important;
+  }
+}
+
+/* --- Motion -------------------------------------------------------------
+  One easing for the whole site: quick start, long soft landing. Only active
+  when the "motion" class is set in Base.astro (JS on, reduced motion off).
+*/
+:root {
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* Scroll reveal: elements marked by the script in Base.astro */
+.motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s var(--ease-soft),
+    transform 0.9s var(--ease-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.motion [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* Photos ease in a touch closer on hover, inside their rounded frames */
+@media (hover: hover) {
+  :where(
+      .gallery-item,
+      .tool-photo,
+      .class-photo,
+      .teacher-photo,
+      .profile-photo,
+      .split-photo,
+      .intro-photo,
+      .event,
+      .news
+    )
+    .photo-fill {
+    transition: transform 1.2s var(--ease-soft);
+  }
+
+  :where(
+      .gallery-item,
+      .tool-photo,
+      .class-photo,
+      .teacher-photo,
+      .profile-photo,
+      .split-photo,
+      .intro-photo,
+      .event,
+      .news
+    ):hover
+    .photo-fill {
+    transform: scale(1.04);
   }
 }
 

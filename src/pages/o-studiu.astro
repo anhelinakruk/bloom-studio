@@ -16,9 +16,28 @@ import coachingPhoto from "../images/basia-uczy-dayane.jpg";
 import balancePhoto from "../images/dayana-trzyma-basie-na-reformerze.jpg";
 import ballPhoto from "../images/pilka.jpg";
 import barresPhoto from "../images/studio-do-barre-2.jpg";
+import chairPhoto from "../images/krzeslo-do-pilatesu.jpg";
+import arcPhoto from "../images/luk-do-pilatesu.jpg";
+import rollerPhoto from "../images/dayana-z-walkiem.jpg";
 import { reviews } from "../data/reviews";
 
 const review = reviews[0];
+
+// Dayana's values, from her own text (11.12.2026), lightly edited
+const values = [
+  {
+    title: "Kameralność i wsparcie",
+    text: "Ćwiczymy w małych grupach, motywujemy się nawzajem i wspieramy.",
+  },
+  {
+    title: "Przekraczanie własnych granic",
+    text: "Pomagamy pokonywać bariery i zobaczyć, ile siły już w Tobie jest.",
+  },
+  {
+    title: "Pewność siebie i rozkwit",
+    text: "Ruch to dla nas impuls do dobrej zmiany, dzięki której rozkwitasz, fizycznie i wewnętrznie.",
+  },
+];
 
 // Plain facts from the brief: who the studio is for
 const audiences = [
@@ -41,12 +60,16 @@ const audiences = [
 ];
 
 // The first photo is the large one in the gallery
-const gallery = [
+const gallery: { photo: ImageMetadata; alt: string; position?: string }[] = [
   { photo: ballsPhoto, alt: "Dwie instruktorki leżą na podłodze z nogami w górze, jedna trzyma stopami piłkę, druga ma gumę na kostkach." },
   { photo: coachingPhoto, alt: "Instruktorka pomaga ćwiczącej na reformerze ułożyć biodra." },
   { photo: balancePhoto, alt: "Instruktorka asekuruje ćwiczącą, która stoi na jednej nodze z wyciągniętymi rękami." },
   { photo: ballPhoto, alt: "Stopy w skarpetkach trzymają różową piłkę do pilatesu na tle zielonej ściany." },
   { photo: barresPhoto, alt: "Różowe drążki do barre na matach, w tle zielona ściana z logo Bloom." },
+  { photo: chairPhoto, alt: "Instruktorka w głębokim skłonie opiera dłonie na krześle do pilatesu." },
+  { photo: rollerPhoto, alt: "Dayana z uśmiechem wyciąga przed siebie różowy wałek do ćwiczeń." },
+  // Last: spans the full row on a phone, and this one holds up to a wide crop
+  { photo: arcPhoto, alt: "Ćwicząca leży plecami na łuku do pilatesu i unosi nogi nad głowę.", position: "50% 75%" },
 ];
 
 // Only what the photos and the brief show. The pilates chair in the room is
@@ -84,14 +107,15 @@ const equipment = [
   <section class="container intro">
     <div class="intro-text">
       <h1 class="intro-title">O studiu</h1>
+      {/* Dayana's own text (11.12.2026), lightly edited to the site's style */}
       <p class="muted lead">
-        Bloom Studio by Dayana to kameralny klub sportowy w Szewcach pod Wrocławiem. Pilates na
-        macie, barre, stretching i taniec, w grupach najwyżej sześciu osób. Pilates na reformerze
-        prowadzimy indywidualnie lub w duecie.
+        Bloom Studio by Dayana stworzyłam z myślą o tym, żebyś mogła tu być sobą, poczuć się
+        swobodnie i zadbać o siebie w bezpiecznej atmosferze. Dzielę się swoim doświadczeniem i
+        pasją do treningu, a w małej grupie każda z Was dostaje moją uwagę.
       </p>
       <p class="strong-text">
-        Ćwiczymy w sali na pierwszym piętrze. Wieczorem
-        zapalamy lampki i świece.
+        Pilates na macie, barre, stretching i taniec ćwiczymy w Szewcach pod Wrocławiem, w grupach
+        najwyżej sześciu osób. Pilates na reformerze prowadzimy indywidualnie lub w duecie.
       </p>
       <div class="buttons">
         <Button href={studio.bookingUrl}>Zobacz grafik i zapisz się</Button>
@@ -130,6 +154,20 @@ const equipment = [
       <div>
         <a class="bold-link" href={link("/instruktorki")}>Poznaj Dayanę i Basię</a>
       </div>
+    </div>
+  </section>
+
+  <section class="container values">
+    <h2>Co jest dla nas najważniejsze</h2>
+    <div class="values-grid">
+      {
+        values.map((item) => (
+          <article class="value">
+            <h3 class="value-title">{item.title}</h3>
+            <p class="strong-text">{item.text}</p>
+          </article>
+        ))
+      }
     </div>
   </section>
 
@@ -190,6 +228,7 @@ const equipment = [
               alt={item.alt}
               sizes={index === 0 ? "(max-width: 760px) 100vw, 50vw" : "(max-width: 760px) 50vw, 25vw"}
               widths={[480, 800, 1200]}
+              position={item.position}
             />
           </div>
         ))
@@ -308,6 +347,32 @@ const equipment = [
     justify-content: center;
     gap: 18px;
     padding: clamp(48px, 6vw, 96px) clamp(24px, 6vw, 96px);
+  }
+
+  /* --- Wartości: three plain text blocks under a thin line, no icons --- */
+  .values {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    padding-block: var(--space-section) 0;
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 32px 48px;
+  }
+
+  .value {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border-strong);
+  }
+
+  .value-title {
+    font-size: 26px;
   }
 
   /* --- Dla kogo --- */
@@ -430,6 +495,11 @@ const equipment = [
     .gallery-large {
       grid-column: span 2;
       grid-row: span 1;
+    }
+
+    /* 7 small photos in two columns: the last one takes the full row */
+    .gallery-item:last-child {
+      grid-column: span 2;
     }
   }
 </style>

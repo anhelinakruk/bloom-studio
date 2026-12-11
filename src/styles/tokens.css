@@ -20,6 +20,9 @@
   /* --- Accent --- */
   --color-accent: #4d6a52;
 
+  /* The brown of the studio's logo file */
+  --color-logo: #654a38;
+
   /* --- Lines --- */
   --color-border: #e6ded2;
   --color-border-strong: #d6cec2;
