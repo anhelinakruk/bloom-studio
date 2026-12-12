@@ -1,8 +1,6 @@
 /**
- * Questions asked before a first class. Plain, short answers from the mockup.
- *
- * The last two answers are still placeholders: the brief forbids inventing
- * facts, so they render as written until Dayana confirms them.
+ * Questions asked before a first class. Plain, short answers; the last two
+ * come from Dayana's "wsad do strony.docx" (12.12.2026).
  */
 export interface FaqItem {
   question: string;
@@ -32,10 +30,12 @@ export const faq: readonly FaqItem[] = [
   },
   {
     question: "Co zabrać na zajęcia?",
-    answer: "[DO UZUPEŁNIENIA: do potwierdzenia przez Dayanę, np. wygodny strój, skarpetki antypoślizgowe, woda]",
+    answer:
+      "Wygodny strój. Cały sprzęt znajduje się w studiu, więc nie musisz przynosić maty ani przyborów.",
   },
   {
     question: "Jak odwołać zajęcia?",
-    answer: "[DO UZUPEŁNIENIA: zasady odwoływania od Dayany, np. do ilu godzin przed zajęciami i jak dać znać]",
+    answer:
+      "Nieobecność można zgłosić maksymalnie 3 godziny przed zajęciami. Odwołane zajęcia można odrobić w ciągu dwóch tygodni na dowolnych zajęciach.",
   },
 ];

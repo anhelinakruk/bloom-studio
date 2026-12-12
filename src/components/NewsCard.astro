@@ -35,7 +35,7 @@ const href = item.action.kind === "link"
     <Heading class="title">{item.title}</Heading>
     <p class="strong-text">{item.text}</p>
     <div class="buttons action">
-      <Button href={href}>{item.action.label}</Button>
+      <Button href={href} arrow={item.action.kind === "link"}>{item.action.label}</Button>
     </div>
   </div>
 </article>

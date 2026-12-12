@@ -19,9 +19,15 @@ import barresPhoto from "../images/studio-do-barre-2.jpg";
 import chairPhoto from "../images/krzeslo-do-pilatesu.jpg";
 import arcPhoto from "../images/luk-do-pilatesu.jpg";
 import rollerPhoto from "../images/dayana-z-walkiem.jpg";
-import { reviews } from "../data/reviews";
+import eveningPhoto from "../images/reformery-przy-lampkach.jpg";
 
-const review = reviews[0];
+// Dayana's list of events (12.12.2026)
+const events = [
+  "Pilates i relaksacja przy świecach",
+  "Halloween Barre dla rodziny",
+  "Mama+Dziecko Barre",
+  "Campy dla klubowiczów",
+];
 
 // Dayana's values, from her own text (11.12.2026), lightly edited
 const values = [
@@ -59,7 +65,6 @@ const audiences = [
   },
 ];
 
-// The first photo is the large one in the gallery
 const gallery: { photo: ImageMetadata; alt: string; position?: string }[] = [
   { photo: ballsPhoto, alt: "Dwie instruktorki leżą na podłodze z nogami w górze, jedna trzyma stopami piłkę, druga ma gumę na kostkach." },
   { photo: coachingPhoto, alt: "Instruktorka pomaga ćwiczącej na reformerze ułożyć biodra." },
@@ -68,30 +73,30 @@ const gallery: { photo: ImageMetadata; alt: string; position?: string }[] = [
   { photo: barresPhoto, alt: "Różowe drążki do barre na matach, w tle zielona ściana z logo Bloom." },
   { photo: chairPhoto, alt: "Instruktorka w głębokim skłonie opiera dłonie na krześle do pilatesu." },
   { photo: rollerPhoto, alt: "Dayana z uśmiechem wyciąga przed siebie różowy wałek do ćwiczeń." },
-  // Last: spans the full row on a phone, and this one holds up to a wide crop
   { photo: arcPhoto, alt: "Ćwicząca leży plecami na łuku do pilatesu i unosi nogi nad głowę.", position: "50% 75%" },
 ];
 
 // Only what the photos and the brief show. The pilates chair in the room is
 // left out until we know which classes use it.
+// Dayana's equipment list (12.12.2026)
 const equipment = [
   {
-    name: "Maty i przybory",
-    text: "Maty, koła do pilatesu, piłki, kostki i wałki są na miejscu. Nie musisz przynosić własnej maty.",
+    name: "Mały sprzęt",
+    text: "Rollery, piłki, magic circle, taśmy rehabilitacyjne, ciężarki, mini bandy.",
     photo: ringPhoto,
     alt: "Osoba trzyma przed sobą koło do pilatesu.",
     position: "50% 40%",
   },
   {
     name: "Drążki do barre",
-    text: "Przenośne drążki, przy których ćwiczymy barre.",
+    text: "Przenośne drążki baletowe, przy których ćwiczymy barre.",
     photo: barrePhoto,
     alt: "Dwa drążki do barre na matach, w tle zielona ściana z logo Bloom.",
     position: "50% 60%",
   },
   {
-    name: "Dwa reformery",
-    text: "Na zajęcia indywidualne albo we dwoje.",
+    name: "Duży sprzęt",
+    text: "Sprzęt do ćwiczeń na zajęciach indywidualnych: dwa reformery, cadillac, krzesło, spine corrector.",
     photo: reformerPhoto,
     alt: "Instruktorka ćwiczy na reformerze z rozłożonymi ramionami.",
     position: "50% 45%",
@@ -106,29 +111,34 @@ const equipment = [
 >
   <section class="container intro">
     <div class="intro-text">
-      <h1 class="intro-title">O studiu</h1>
-      {/* Dayana's own text (11.12.2026), lightly edited to the site's style */}
+      <h1 class="intro-title">O <em>studiu</em></h1>
+      {/* Dayana's own text from "wsad do strony.docx" (12.12.2026) */}
+      <p class="intro-sub">Bloom Studio by Dayana – świadomy ruch w kameralnej odsłonie</p>
       <p class="muted lead">
-        Bloom Studio by Dayana stworzyłam z myślą o tym, żebyś mogła tu być sobą, poczuć się
-        swobodnie i zadbać o siebie w bezpiecznej atmosferze. Dzielę się swoim doświadczeniem i
-        pasją do treningu, a w małej grupie każda z Was dostaje moją uwagę.
+        Stworzyliśmy miejsce dla osób, które chcą dbać o ciało mądrze, bez tłumów i anonimowości.
+        Pracujemy w maksymalnie 6-osobowych grupach, stawiając na jakość ruchu, bezpieczeństwo i
+        indywidualne korekty instruktora.
       </p>
       <p class="strong-text">
-        Pilates na macie, barre, stretching i taniec ćwiczymy w Szewcach pod Wrocławiem, w grupach
-        najwyżej sześciu osób. Pilates na reformerze prowadzimy indywidualnie lub w duecie.
+        To bezpieczna, wspierająca przestrzeń i lokalna społeczność, w której każdy jest
+        zauważony. Oprócz codziennych zajęć pilatesu, barre i tańca, regularnie organizujemy
+        wyjątkowe eventy łączące trening z pasją, które integrują i pozwalają na chwilę prawdziwego
+        wytchnienia od codzienności.
       </p>
       <div class="buttons">
-        <Button href={studio.bookingUrl}>Zobacz grafik i zapisz się</Button>
-        <Button href={link("/zajecia")} variant="light">Zajęcia i cennik</Button>
+        <Button arrow href={studio.bookingUrl}>Zobacz grafik i zapisz się</Button>
+        <Button arrow href={link("/zajecia")} variant="light">Zajęcia i cennik</Button>
       </div>
     </div>
-    <div class="intro-photo">
-      <Photo
-        src={wallPhoto}
-        alt="Zielona ściana z drewnianym logo Bloom Studio, podświetlona od dołu ciepłym światłem."
-        sizes="(max-width: 880px) 100vw, 45vw"
-        loading="eager"
-      />
+    <div class="intro-photo arch-frame">
+      <div class="arch-photo">
+        <Photo
+          src={wallPhoto}
+          alt="Zielona ściana z drewnianym logo Bloom Studio, podświetlona od dołu ciepłym światłem."
+          sizes="(max-width: 880px) 100vw, 45vw"
+          loading="eager"
+        />
+      </div>
     </div>
   </section>
 
@@ -142,14 +152,18 @@ const equipment = [
       />
     </div>
     <div class="split-text">
-      <h2>Jak powstał Bloom</h2>
+      <h2>Jak powstało Bloom Studio?</h2>
       <p class="strong-text">
-        Studio założyła Dayana Radzimowska. Taniec jest z nią od dzieciństwa, dziś uczy go dzieci
-        i kobiety, a do tego prowadzi pilates i barre.
+        Wszystko zaczęło się od pasji do tańca i głębokiego przekonania, że świadomy ruch potrafi
+        zmienić jakość naszego życia. Z wieloletniego doświadczenia na sali tanecznej oraz
+        fascynacji klasycznym pilatesem narodziła się potrzeba stworzenia miejsca, które uświadomi
+        naszej lokalnej społeczności, jak ważna jest mądra, bezpieczna troska o własne ciało.
       </p>
       <p class="strong-text">
-        Bloom stworzyła z myślą o kobietach, żeby miały miejsce, w którym zadbają o ciało i o
-        ducha i mogą się rozwijać. Dziś zajęcia prowadzi razem z Basią.
+        Zbudowaliśmy Bloom Studio z ogromną pasją i misją – jako kameralny klub sportowy, w którym
+        liczy się jakość, a nie ilość. Przyświecała nam jedna myśl: stworzyć ciepłą, nieanonimową
+        przestrzeń, w której zarówno dorośli, jak i dzieci znajdą coś dla siebie, poczują się
+        swobodnie i z uśmiechem będą wracać na kolejne zajęcia.
       </p>
       <div>
         <a class="bold-link" href={link("/instruktorki")}>Poznaj Dayanę i Basię</a>
@@ -157,8 +171,9 @@ const equipment = [
     </div>
   </section>
 
-  <section class="container values">
-    <h2>Co jest dla nas najważniejsze</h2>
+  <section class="section-deep">
+    <div class="container values">
+    <h2>Co jest dla nas <em>najważniejsze</em></h2>
     <div class="values-grid">
       {
         values.map((item) => (
@@ -169,6 +184,7 @@ const equipment = [
         ))
       }
     </div>
+  </div>
   </section>
 
   <section class="container audiences">
@@ -192,7 +208,11 @@ const equipment = [
     <div class="container equipment">
       <div class="section-head">
         <h2>Na czym ćwiczymy</h2>
-        <p class="muted">Cały sprzęt jest w studiu, przychodzisz w wygodnym stroju.</p>
+        <p class="muted">
+          Mały sprzęt na matach podczas zajęć grupowych, duży sprzęt na zajęciach indywidualnych.
+          Wszystko znajduje się w studiu, jedyne, co musisz ze sobą zabrać, to wygodny strój i dobry
+          humor.
+        </p>
       </div>
       <div class="equipment-grid">
         {
@@ -217,16 +237,32 @@ const equipment = [
   </section>
 
 
+  {/*
+    A carousel: the photo in the middle is full size, the ones beside it
+    smaller and paler (a scroll-driven animation, no script). Swipe on a
+    phone, arrows on a computer. Where the animation is unsupported all
+    photos are simply the same size.
+  */}
   <section class="container gallery-wrap">
-    <h2>Zajrzyj do sali</h2>
-    <div class="gallery">
+    <div class="gallery-head">
+      <h2>Zajrzyj do sali</h2>
+      <div class="gallery-arrows">
+        <button type="button" class="gallery-arrow" data-dir="-1" aria-label="Poprzednie zdjęcie">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+        </button>
+        <button type="button" class="gallery-arrow" data-dir="1" aria-label="Następne zdjęcie">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </button>
+      </div>
+    </div>
+    <div class="gallery" tabindex="0" aria-label="Zdjęcia sali, przewijane w bok">
       {
-        gallery.map((item, index) => (
-          <div class:list={["gallery-item", { "gallery-large": index === 0 }]}>
+        gallery.map((item) => (
+          <div class="gallery-item">
             <Photo
               src={item.photo}
               alt={item.alt}
-              sizes={index === 0 ? "(max-width: 760px) 100vw, 50vw" : "(max-width: 760px) 50vw, 25vw"}
+              sizes="(max-width: 760px) 75vw, 420px"
               widths={[480, 800, 1200]}
               position={item.position}
             />
@@ -236,24 +272,41 @@ const equipment = [
     </div>
   </section>
 
-  <section class="container extras">
-    <article class="extra-card">
-      <h2 class="extra-title">Poza zajęciami</h2>
-      <p class="strong-text">
-        Organizujemy też wydarzenia: wieczory z pilatesem i relaksacją przy świecach, pilates i
-        malowanie przy winie w ogrodzie studia, a we wrześniu trzydniowy wyjazd do Pałacu
-        Jugowice.
-      </p>
+  <script>
+    // Arrows move the carousel by one photo; snapping centres it
+    const track = document.querySelector<HTMLElement>(".gallery");
+    // Start on the second photo, so there is a photo on both sides
+    const second = track?.children[1] as HTMLElement | undefined;
+    if (track && second) track.scrollTo({ left: second.offsetLeft - (track.clientWidth - second.offsetWidth) / 2, behavior: "instant" });
+    for (const arrow of document.querySelectorAll<HTMLButtonElement>(".gallery-arrow")) {
+      arrow.addEventListener("click", () => {
+        const step = track?.querySelector<HTMLElement>(".gallery-item")?.offsetWidth ?? 0;
+        track?.scrollBy({ left: Number(arrow.dataset.dir) * step });
+      });
+    }
+  </script>
+
+  {/* Events: an arched evening photo next to Dayana's list of events */}
+  <section class="container events">
+    <div class="events-photo arch-frame">
+      <div class="arch-photo">
+        <Photo
+          src={eveningPhoto}
+          alt="Sala wieczorem: reformery w świetle girland z lampkami."
+          sizes="(max-width: 860px) 90vw, 40vw"
+          widths={[480, 800, 1206]}
+          position="50% 40%"
+        />
+      </div>
+    </div>
+    <div class="events-text">
+      <h2>Poza <em>zajęciami</em></h2>
+      <p class="strong-text">Organizujemy wydarzenia, które zapadają w pamięć:</p>
+      <ul class="events-list">
+        {events.map((name) => <li>{name}</li>)}
+      </ul>
       <a class="bold-link" href={link("/aktualnosci")}>Zobacz aktualności</a>
-    </article>
-    <figure class="quote-card">
-      <span class="stars" role="img" aria-label="Ocena 5 na 5">★★★★★</span>
-      <blockquote class="quote">„{review.text}”</blockquote>
-      <figcaption class="quote-caption subtle">
-        <span>{review.author}, opinia w Google</span>
-        <a href={studio.googleProfileUrl}>Zobacz wszystkie opinie</a>
-      </figcaption>
-    </figure>
+    </div>
   </section>
 
   <InviteCard />
@@ -282,12 +335,18 @@ const equipment = [
     font-size: clamp(44px, 5.5vw, 80px);
   }
 
+  .intro-sub {
+    font-family: var(--font-heading);
+    font-size: clamp(22px, 2.2vw, 28px);
+    font-style: italic;
+    line-height: 1.3;
+  }
+
+  /* Arched frame (.arch-frame in global.css), like the home page photo */
   .intro-photo {
     flex: 1 1 360px;
-    max-width: 540px;
+    max-width: 500px;
     aspect-ratio: 4 / 5;
-    overflow: hidden;
-    border-radius: var(--radius-card);
   }
 
   /* --- Sprzęt --- */
@@ -315,7 +374,7 @@ const equipment = [
     aspect-ratio: 4 / 5;
     margin-bottom: 8px;
     overflow: hidden;
-    border-radius: var(--radius-card);
+    border-radius: var(--radius-arch);
   }
 
   .tool-name {
@@ -350,11 +409,12 @@ const equipment = [
   }
 
   /* --- Wartości: three plain text blocks under a thin line, no icons --- */
+  /* On deep sage (.section-deep) */
   .values {
     display: flex;
     flex-direction: column;
     gap: 36px;
-    padding-block: var(--space-section) 0;
+    padding-block: var(--space-section);
   }
 
   .values-grid {
@@ -368,7 +428,7 @@ const equipment = [
     flex-direction: column;
     gap: 10px;
     padding-top: 20px;
-    border-top: 1px solid var(--color-border-strong);
+    border-top: 1px solid rgb(247 244 239 / 22%);
   }
 
   .value-title {
@@ -402,7 +462,7 @@ const equipment = [
     font-size: 24px;
   }
 
-  /* --- Galeria: one large photo and four small ones --- */
+  /* --- Galeria: carousel --- */
   .gallery-wrap {
     display: flex;
     flex-direction: column;
@@ -410,96 +470,169 @@ const equipment = [
     padding-block: var(--space-section);
   }
 
-  .gallery {
+  .gallery-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .gallery-arrows {
+    display: flex;
+    gap: 10px;
+  }
+
+  .gallery-arrow {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    grid-auto-rows: clamp(160px, 18vw, 260px);
-    gap: 12px;
+    place-items: center;
+    width: var(--touch-target);
+    height: var(--touch-target);
+    padding: 0;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 50%;
+    background: var(--color-card);
+    color: var(--color-text);
+    cursor: pointer;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  .gallery-arrow:hover {
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  /* Touch screens swipe instead */
+  @media (hover: none) {
+    .gallery-arrows {
+      display: none;
+    }
+  }
+
+  /*
+    Runs edge to edge of the window, and the side padding lets the first and
+    last photo stop in the middle too.
+  */
+  .gallery {
+    --slide: clamp(260px, 30vw, 420px);
+    display: flex;
+    gap: clamp(8px, 1.5vw, 20px);
+    margin-inline: calc(50% - 50vw);
+    padding-inline: calc(50vw - var(--slide) / 2);
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .gallery::-webkit-scrollbar {
+    display: none;
   }
 
   .gallery-item {
+    flex: 0 0 var(--slide);
+    aspect-ratio: 3 / 4;
     overflow: hidden;
-    border-radius: var(--radius-card);
+    border-radius: var(--radius-arch);
+    scroll-snap-align: center;
   }
 
-  .gallery-large {
-    grid-row: span 2;
+  @supports (animation-timeline: view()) {
+    .gallery-item {
+      animation: gallery-focus linear both;
+      animation-timeline: view(inline);
+    }
   }
 
-  /* --- Poza zajęciami + opinia --- */
-  .extras {
+  @keyframes gallery-focus {
+    0%,
+    100% {
+      opacity: 0.55;
+      scale: 0.78;
+    }
+
+    50% {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gallery {
+      scroll-behavior: auto;
+    }
+
+    .gallery-item {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .gallery {
+      --slide: 72vw;
+    }
+  }
+
+  /* --- Poza zajęciami --- */
+  .events {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-    gap: 16px;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: clamp(40px, 6vw, 96px);
     padding-block: var(--space-section) 0;
   }
 
-  .extra-card,
-  .quote-card {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin: 0;
-    padding: clamp(28px, 4vw, 48px);
-    border-radius: var(--radius-card);
+  .events-photo {
+    width: 100%;
+    max-width: 440px;
+    aspect-ratio: 4 / 5;
+    justify-self: center;
   }
 
-  .extra-card {
+  .events-text {
+    display: flex;
+    flex-direction: column;
     align-items: flex-start;
-    background: var(--color-panel-green);
+    gap: 20px;
   }
 
-  .extra-title {
-    font-size: clamp(28px, 3vw, 36px);
-  }
-
-  .quote-card {
-    background: var(--color-card);
-  }
-
-  .stars {
-    color: var(--color-accent);
-    letter-spacing: 3px;
-  }
-
-  .quote {
+  .events-list {
+    width: 100%;
     margin: 0;
-    font-family: var(--font-heading);
-    font-style: italic;
-    font-size: 20px;
-    line-height: 1.45;
+    padding: 0;
+    list-style: none;
   }
 
-  /* Author and link on separate lines, so the link never wraps oddly */
-  .quote-caption {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: 15px;
+  .events-list li {
+    padding-block: 16px;
+    border-top: 1px solid var(--color-border-strong);
+    font-family: var(--font-heading);
+    font-size: clamp(22px, 2.2vw, 28px);
+    line-height: 1.25;
+  }
+
+  .events-list li:last-child {
+    border-bottom: 1px solid var(--color-border-strong);
+  }
+
+  /* Tablet and phone: the photo above the list */
+  @media (max-width: 860px) {
+    .events {
+      grid-template-columns: 1fr;
+    }
+
+    .events-photo {
+      width: calc(100% - 28px);
+      max-width: 400px;
+    }
   }
 
   @media (max-width: 880px) {
     .intro-photo {
-      max-width: none;
-      aspect-ratio: 4 / 3;
-    }
-  }
-
-  /* Phone: two columns, the large photo across both */
-  @media (max-width: 760px) {
-    .gallery {
-      grid-template-columns: 1fr 1fr;
-      grid-auto-rows: 180px;
-    }
-
-    .gallery-large {
-      grid-column: span 2;
-      grid-row: span 1;
-    }
-
-    /* 7 small photos in two columns: the last one takes the full row */
-    .gallery-item:last-child {
-      grid-column: span 2;
+      width: calc(100% - 28px);
+      max-width: 420px;
+      margin-inline: auto;
     }
   }
 </style>

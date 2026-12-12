@@ -19,6 +19,12 @@ Szablonowe, przesłodzone strony wyglądają tanio. Dlatego:
 - Ograniczamy wezwania do kontaktu (uwaga użytkowniczki z 12.11.2026): opisy mają informować, bez dopisków „napisz do nas”, „zadzwoń”, „skontaktuj się z nami”. Zapowiedzi odsyłają do szczegółów oferty. Bezpośredni kontakt zostaje przy umawianiu zajęć indywidualnych, zapisach na wydarzenia, formularzu i danych kontaktowych. Na stronie głównej usunięto końcowe zaproszenie do zapisów, żeby nie powtarzać informacji z „Jak zacząć”; newsletter pozostaje osobno.
 - Wzory, które klientce się podobają: pilatesflow.pl (jasno, przestrzennie, bloki zdjęcie + tekst, zaokrąglone przyciski, wyśrodkowane nagłówki) i pilangopilates.com/zajecia-grupowe (proste karty zajęć, kroki „jak zacząć”, FAQ, zwykły język). Nie kopiujemy ich tekstów.
 
+## Teksty od Dayany (plik „wsad do strony.docx”, 12.12.2026)
+
+- Decyzja użytkowniczki z 12.12.2026: teksty od Dayany wstawiamy prawie dosłownie („tak jak chciała”), poprawiamy tylko literówki. Dotyczy to też słów i pauz, których w naszych tekstach unikamy. Nasze własne teksty nadal piszemy według zasad powyżej.
+- Gdzie są: opisy zajęć w `src/data/classes.ts`, cennik i „Dobrze wiedzieć” w `src/pages/zajecia.astro`, „O Dayanie” i kwalifikacje w `src/pages/instruktorki.astro`, „O studiu”, historia, sprzęt i wydarzenia w `src/pages/o-studiu.astro`, „Co zabrać” i odwoływanie w `src/data/faq.ts`.
+- Nowe fakty: sprzęt to także cadillac, krzesło (Wunda Chair) i spine corrector; reformer trwa 50 min; odwołanie do 3 h przed zajęciami, odrobienie w ciągu 2 tygodni; okres wypowiedzenia 2 tygodnie; co zabrać: wygodny strój; Dayana pracowała jako instruktorka w Egurrola Dance Studio i Setenta, kwalifikacje: MyPilates Method, Pilango (reformer, krzesło, spine corrector), biomechanika u Dagmary Czeran; wydarzenia: także Halloween Barre dla rodziny, Mama+Dziecko Barre.
+
 ## Fakty o studiu (sprawdzone na Instagramie i w KRS)
 
 - Nazwa: Bloom Studio by Dayana. Kameralny klub sportowy Barre i Pilates (mata + reformer).
@@ -84,7 +90,7 @@ Plik `bloom-strona-glowna.html` to wzór 1:1. Kolejność sekcji:
 ### Styl
 
 - Tło #F7F4EF, panele beżowe #EFE7DC, karty białe, tekst #2B2A27, szarości #4A463F / #5F5A53, zieleń akcentu #4D6A52, jasna zieleń #E4E9E0.
-- Fonty: Bodoni Moda (nagłówki, logo, normalna waga, zwykła wielkość liter) + Karla (tekst). Google Fonts.
+- Fonty: Bodoni Moda (nagłówki, logo, normalna waga, zwykła wielkość liter) + Karla (tekst). Pliki czcionek w `src/fonts/` (bez łączenia z Google).
 - Przyciski zaokrąglone (pill), zaokrąglenie kart 6 px, dużo światła między sekcjami.
 - Zdjęcia prawdziwe, jasne, bez filtrów (zdjęcia dzieci tylko za zgodą rodziców).
 
@@ -124,14 +130,13 @@ Poza zakresem: płatności online, karnety w aplikacji, panel do edycji aktualno
 
 ## Czego jeszcze brakuje od Dayany
 
-- Cennik (wejście, karnet, reformer solo i we dwoje, dzieci)
+- Potwierdzenie niejasnych pozycji cennika: „Pilates 1x + reformer 1x (190 + 149 1h)”, „Dziecko taniec + mama sprzęt (230 zł karnet + 149 zł/1h)”, czy reformer w duecie 180 zł to cena za osobę
 - Czas trwania pilatesu na macie, barre i reformera: pola „Czas trwania: [DO UZUPEŁNIENIA]” są przy tych trzech zajęciach na głównej i w pełnej ofercie.
 - Potwierdzenie aktualnego grafiku
 - Logo w dobrej jakości, grafika orchidei
 - Zdjęcia: sala (do hero), zajęcia, Dayana, Basia (ten sam dzień i światło), dzieci za zgodą rodziców, wieczór przy świecach
 - Zgoda Basi na tekst o niej w pierwszej osobie (przerobiony z posta „Dołączyła do nas Basia”), lista jej szkoleń, jeśli chce
 - Akceptacja Dayany dla przerobionego tekstu o niej (strona główna i /instruktorki)
-- Co zabrać na zajęcia, zasady odwoływania
 - Misja fundacji w 2–3 zdaniach, opis klubu sportowego
 - Zgoda autorek opinii na podpis imieniem i inicjałem (Katarzyna P., Agnieszka S., Kasandra S., Magdalena S., Ola G., Marta R.)
 - NIP fundacji

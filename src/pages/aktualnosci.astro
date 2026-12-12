@@ -43,7 +43,7 @@ const others = news.filter((item) => item !== upcoming);
   }
 
   {/* A timeline with the same large-date motif as the event card, no photos */}
-  <section class="panel">
+  <section class="section-deep">
     <div class="container past">
       <h2 class="block-title">Poprzednie wydarzenia</h2>
       <ol class="timeline">
@@ -74,7 +74,7 @@ const others = news.filter((item) => item !== upcoming);
         przegapić następnego.
       </p>
       <div>
-        <Button href={studio.instagram.url} variant="light">{studio.instagram.handle}</Button>
+        <Button arrow href={studio.instagram.url} variant="light">{studio.instagram.handle}</Button>
       </div>
     </div>
     <div class="stay-form">
@@ -113,11 +113,11 @@ const others = news.filter((item) => item !== upcoming);
     display: flex;
     gap: 36px;
     padding-block: 28px;
-    border-top: 1px solid var(--color-border-strong);
+    border-top: 1px solid rgb(247 244 239 / 20%);
   }
 
   .past-row:last-child {
-    border-bottom: 1px solid var(--color-border-strong);
+    border-bottom: 1px solid rgb(247 244 239 / 20%);
   }
 
   .past-date {
@@ -131,7 +131,7 @@ const others = news.filter((item) => item !== upcoming);
     font-family: var(--font-heading);
     font-size: 44px;
     line-height: 1;
-    color: var(--color-accent);
+    color: #b9cdb7;
     white-space: nowrap;
   }
 

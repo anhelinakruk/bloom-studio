@@ -23,6 +23,8 @@ export const studio = {
 
   /** The studio's Google Maps profile (stable cid link), where all reviews are */
   googleProfileUrl: "https://www.google.com/maps?cid=12910891992771233045",
+  /** Shown as a badge on the home page; update from the Google profile now and then */
+  googleRating: { score: "5,0", count: 29, checked: "11.11.2026" },
 
   instagram: {
     handle: "@bloom_studio_bydayana",

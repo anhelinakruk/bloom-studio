@@ -3,19 +3,19 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import MobileBar from "../components/MobileBar.astro";
+import { link } from "../data/link";
 import { studio } from "../data/studio";
 
 interface Props {
   title: string;
   description: string;
-  /** Header sits transparent over the page's first photo until scrolled */
-  overlayHeader?: boolean;
 }
 
-const { title, description, overlayHeader = false } = Astro.props;
+const { title, description } = Astro.props;
 
-const FONTS_URL =
-  "https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Karla:wght@400;500;700&display=swap";
+// Link previews (WhatsApp, Messenger, Facebook) need absolute addresses
+const pageUrl = new URL(Astro.url.pathname, Astro.site);
+const previewImage = new URL(link("/og-image.jpg"), Astro.site);
 ---
 
 <!doctype html>
@@ -26,11 +26,21 @@ const FONTS_URL =
     <title>{title}</title>
     <meta name="description" content={description} />
     {!studio.allowSearchEngines && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/png" href={link("/favicon.png")} />
+    <link rel="apple-touch-icon" href={link("/apple-touch-icon.png")} />
+    <meta name="theme-color" content="#F7F4EF" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <!-- crossorigin is required here, otherwise the font files are fetched twice -->
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href={FONTS_URL} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content={studio.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={previewImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo Bloom Studio by Dayana i zajęcia na reformerze w studiu" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     {/*
       Turns on the scroll animations before the first paint, so nothing
@@ -45,7 +55,7 @@ const FONTS_URL =
   </head>
 
   <body>
-    <Header overlay={overlayHeader} />
+    <Header />
     <main>
       <slot />
     </main>
@@ -77,7 +87,7 @@ const FONTS_URL =
         ".value",
         ".audience",
         ".tool",
-        ".gallery-item",
+        ".gallery",
         ".event",
         ".news",
         ".past-row",
@@ -86,13 +96,13 @@ const FONTS_URL =
         ".ask-form",
         ".map",
         ".building",
-        ".extra-card",
-        ".quote-card",
+        ".events-photo",
+        ".events-text > *",
         ".person-card",
         ".invite",
         ".faq-list",
         ".info-block",
-        ".review-card",
+        ".marquee",
         ".foundation > *",
         ".registry",
       ].join(",");

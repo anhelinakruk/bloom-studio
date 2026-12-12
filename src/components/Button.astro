@@ -12,13 +12,22 @@
 interface Props {
   href: string;
   variant?: "primary" | "light" | "outline";
+  /** A small arrow after the label that nudges right on hover; for links that lead on, not for calls or SMS */
+  arrow?: boolean;
 }
 
-const { href, variant = "primary" } = Astro.props;
+const { href, variant = "primary", arrow = false } = Astro.props;
 ---
 
 <a href={href} class:list={["button", variant]}>
   <slot />
+  {
+    arrow && (
+      <svg aria-hidden="true" class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    )
+  }
 </a>
 
 <style>
@@ -48,6 +57,17 @@ const { href, variant = "primary" } = Astro.props;
     .button {
       padding: 0 18px;
     }
+  }
+
+  .arrow {
+    flex-shrink: 0;
+    margin-left: 10px;
+    margin-right: -4px;
+    transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .button:hover .arrow {
+    transform: translateX(4px);
   }
 
   .button:active {

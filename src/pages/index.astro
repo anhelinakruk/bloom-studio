@@ -16,7 +16,9 @@ import NewsletterForm from "../components/NewsletterForm.astro";
 // All of these are 1366px wide (sent via WhatsApp). Enough for the portraits, tight for a
 // full-bleed hero on a large monitor — full-resolution originals are on the
 // list of things to ask Dayana for.
-import heroPhoto from "../images/zajecia-na-reformerze.jpg";
+import heroPhoto from "../images/dayana-uczy-basie.jpg";
+// A calm room shot with no people: the cards sit on it, so faces would only get cut
+import reviewsPhoto from "../images/reformery-przy-lampkach.jpg";
 import reformerPhoto from "../images/dayana-poprawia-ustawienie.jpg";
 import dayanaPhoto from "../images/dayana-portret.jpg";
 import basiaPhoto from "../images/basia-portret.jpg";
@@ -54,33 +56,49 @@ const featuredClasses = classes.filter(({ id }) =>
 ---
 
 <Base
-  overlayHeader
   title="Bloom Studio by Dayana – pilates i barre w Szewcach"
   description="Kameralne studio pilatesu i barre w Szewcach pod Wrocławiem. Małe grupy, najwyżej sześć osób. Pierwsze zajęcia grupowe są bezpłatne."
 >
-  {/* 1. HERO */}
-  <section class="hero" aria-label="Bloom Studio, pilates i barre w Szewcach">
-    <div class="hero-media">
-      <Photo
-        src={heroPhoto}
-        alt="Instruktorka poprawia ustawienie osoby ćwiczącej na reformerze. W tle zielona ściana z drewnianym logo Bloom Studio."
-        sizes="100vw"
-        widths={[640, 960, 1366]}
-        position="50% 35%"
-        loading="eager"
-      />
-    </div>
-    <div aria-hidden="true" class="hero-shade"></div>
-    <div class="container hero-content">
-      <h1>Pilates i&nbsp;barre w&nbsp;Szewcach</h1>
+  {/*
+    1. HERO: text on cream on the left, an upright photo in an arched frame
+    on the right. All the studio's photos are portrait, so the photo is shown
+    whole instead of being cropped behind the text.
+  */}
+  <section class="container hero" aria-label="Bloom Studio, pilates i barre w Szewcach">
+    <div class="hero-content">
+      {/* Two facts before the headline, as small badges */}
+      <div class="badges">
+        <a class="badge" href={address.mapsHref}>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+          {address.street}, {address.town}
+        </a>
+        <a class="badge" href={studio.googleProfileUrl}>
+          <span aria-hidden="true" class="badge-star">★</span>
+          {studio.googleRating.score} · {studio.googleRating.count} opinii w Google
+        </a>
+      </div>
+      <h1>Pilates <em>i</em>&nbsp;barre w&nbsp;Szewcach</h1>
       <p class="hero-lead">
         Kameralne studio pod Wrocławiem, w którym ćwiczysz spokojnie, pod okiem instruktorki.
         Przyjdź na pierwsze zajęcia grupowe za darmo, nawet jeśli nigdy wcześniej nie ćwiczyłaś.
       </p>
       {/* While these are on screen, the phone's bottom bar stays hidden (MobileBar.astro) */}
       <div class="buttons" data-hides-mobile-bar>
-        <Button href={studio.bookingUrl}>Zobacz grafik</Button>
-        <Button href={link("/zajecia")} variant="outline">Zajęcia i cennik</Button>
+        <Button arrow href={studio.bookingUrl}>Zobacz grafik</Button>
+        <Button arrow href={link("/zajecia")} variant="light">Zajęcia i cennik</Button>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-media">
+        <Photo
+          src={heroPhoto}
+          alt="Dayana pomaga Basi unieść drążek nad głową podczas ćwiczenia na reformerze. W tle zielona ściana z drewnianym logo Bloom Studio."
+          sizes="(max-width: 860px) 90vw, 40vw"
+          widths={[480, 800, 1200, 1366]}
+          position="50% 30%"
+          loading="eager"
+        />
       </div>
     </div>
   </section>
@@ -129,7 +147,7 @@ const featuredClasses = classes.filter(({ id }) =>
         }
       </div>
       <div>
-        <Button href={studio.bookingUrl}>Otwórz grafik</Button>
+        <Button arrow href={studio.bookingUrl}>Otwórz grafik</Button>
       </div>
     </div>
   </section>
@@ -148,7 +166,7 @@ const featuredClasses = classes.filter(({ id }) =>
     </div>
 
     <div>
-      <Button href={link("/zajecia")} variant="light">Wszystkie zajęcia i cennik</Button>
+      <Button arrow href={link("/zajecia")} variant="light">Wszystkie zajęcia i cennik</Button>
     </div>
   </section>
 
@@ -160,7 +178,7 @@ const featuredClasses = classes.filter(({ id }) =>
         <p class="strong-text">{pregnancyPilates.text}</p>
       </div>
       <div>
-        <Button href={link(`/zajecia#${pregnancyPilates.id}`)}>O zajęciach</Button>
+        <Button arrow href={link(`/zajecia#${pregnancyPilates.id}`)}>O zajęciach</Button>
       </div>
     </article>
   </section>
@@ -186,7 +204,7 @@ const featuredClasses = classes.filter(({ id }) =>
         Kiedy Twoje dziecko jest na tańcu, możesz wykorzystać ten czas na własne zajęcia na reformerze.
       </p>
       <div class="buttons">
-        <Button href={studio.bookingUrl}>Zapisz dziecko</Button>
+        <Button arrow href={studio.bookingUrl}>Zapisz dziecko</Button>
       </div>
     </div>
   </section>
@@ -245,42 +263,41 @@ const featuredClasses = classes.filter(({ id }) =>
   </section>
 
   {/*
-    7. OPINIE: a row of cards that scrolls sideways. Swipe on a phone; the
-    arrows scroll by one card. The arrows need JavaScript, the scrolling
-    itself doesn't.
+    7. OPINIE: on a dimmed photo, one row of review cards drifts slowly and
+    pauses under the cursor. The row holds the list twice (the copy hidden
+    from screen readers) so the loop has no seam. Without motion it is
+    simply scrollable sideways.
   */}
-  <section class="panel reviews">
+  <section class="reviews">
+    <div aria-hidden="true" class="reviews-bg">
+      <Photo src={reviewsPhoto} alt="" sizes="100vw" widths={[800, 1206]} position="50% 30%" />
+    </div>
     <div class="container reviews-head">
       <h2>Opinie z&nbsp;Google</h2>
-      <div class="reviews-nav">
-        <button type="button" class="arrow" data-dir="-1" aria-label="Poprzednie opinie">
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>
-        </button>
-        <button type="button" class="arrow" data-dir="1" aria-label="Następne opinie">
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
-        </button>
-      </div>
+      <p class="reviews-score">
+        <span aria-hidden="true" class="stars">★★★★★</span>
+        {studio.googleRating.score} · {studio.googleRating.count} opinii
+      </p>
     </div>
 
-    <ul class="reviews-track" tabindex="0" aria-label="Opinie z Google, przewijane w bok">
-      {
-        reviews.map((review) => (
-          <li class="review-card">
-            {/* Author on top: cards share the longest one's height, so the spare room falls at the bottom */}
-            <div class="review-meta">
+    <div class="marquee">
+      <ul class="marquee-track" aria-label="Opinie z Google">
+        {
+          [...reviews, ...reviews].map((review, i) => (
+            <li class="review-card" aria-hidden={i >= reviews.length ? "true" : undefined}>
               <span class="stars" role="img" aria-label="Ocena 5 na 5">
                 ★★★★★
               </span>
-              <span class="review-author">{review.author}</span>
-            </div>
-            <blockquote class="review-quote">„{review.text}”</blockquote>
-          </li>
-        ))
-      }
-    </ul>
+              <blockquote class="review-quote">„{review.text}”</blockquote>
+              <span class="review-author">{review.author}, opinia w Google</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
 
     <div class="container reviews-more">
-      <a class="bold-link" href={studio.googleProfileUrl}>Zobacz wszystkie opinie w Google</a>
+      <Button arrow href={studio.googleProfileUrl} variant="outline">Zobacz wszystkie opinie w Google</Button>
     </div>
   </section>
 
@@ -328,7 +345,7 @@ const featuredClasses = classes.filter(({ id }) =>
       </div>
       <div class="faq-contact">
         <h3>Masz inne pytanie?</h3>
-        <Button href={link("/kontakt#pytanie")} variant="light">Zadaj pytanie</Button>
+        <Button arrow href={link("/kontakt#pytanie")} variant="light">Zadaj pytanie</Button>
       </div>
     </div>
   </section>
@@ -367,103 +384,70 @@ const featuredClasses = classes.filter(({ id }) =>
   </section>
 </Base>
 
-<script>
-  const track = document.querySelector<HTMLElement>(".reviews-track");
-  const prev = document.querySelector<HTMLButtonElement>('.arrow[data-dir="-1"]');
-  const next = document.querySelector<HTMLButtonElement>('.arrow[data-dir="1"]');
-
-  if (track && prev && next) {
-    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-
-    // One card plus the gap, so each click lands on the next card's edge
-    const step = () => {
-      const card = track.querySelector("li");
-      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-      return card ? card.offsetWidth + gap : track.clientWidth;
-    };
-
-    for (const arrow of [prev, next]) {
-      arrow.addEventListener("click", () => {
-        track.scrollBy({
-          left: Number(arrow.dataset.dir) * step(),
-          behavior: reducedMotion.matches ? "auto" : "smooth",
-        });
-      });
-    }
-
-    const update = () => {
-      prev.disabled = track.scrollLeft <= 1;
-      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
-    };
-    track.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    update();
-  }
-</script>
-
 <style>
-  .bold-link {
-    font-weight: 700;
-  }
-
   /* --- 1. Hero --- */
   /*
-    The hero fills exactly the first screen (on phones, above the sticky
-    bottom bar). It slides up under the header, which lies transparent on top
-    of it. svh ignores the phone browser's collapsing address bar; the vh line
-    is for browsers without it.
+    Fills the first screen under the floating header: text and arched photo
+    side by side, both vertically centred. svh ignores the phone browser's
+    collapsing address bar; the vh line is for browsers without it.
   */
   .hero {
-    position: relative;
-    height: 100vh;
-    height: 100svh;
-    min-height: 460px;
-    margin-top: calc(-1 * var(--header-height));
-    overflow: hidden;
-    background: var(--color-hero);
-    color: #fff;
-  }
-
-  .hero-media {
-    position: absolute;
-    inset: 0;
-  }
-
-  /*
-    Dark at the bottom for the headline, and a soft band at the top so the
-    white menu stays readable over the bright ceiling and string lights.
-  */
-  .hero-shade {
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(to bottom, rgb(20 18 15 / 55%) 0, rgb(20 18 15 / 0%) 200px),
-      linear-gradient(
-        to top,
-        rgb(20 18 15 / 75%) 0%,
-        rgb(20 18 15 / 40%) 45%,
-        rgb(20 18 15 / 5%) 85%
-      );
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 88px);
+    padding-block: clamp(16px, 3vw, 40px) 0;
   }
 
   .hero-content {
-    position: relative;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    gap: 22px;
-    height: 100%;
-    padding-bottom: clamp(40px, 5vw, 80px);
+    align-items: flex-start;
+    gap: 24px;
   }
 
-  /* Shrinks on short screens too, not only narrow ones, so it all fits */
   .hero h1 {
-    max-width: 900px;
-    font-size: clamp(48px, min(7vw, 11svh), 108px);
+    font-size: clamp(48px, min(6.4vw, 12svh), 112px);
+    line-height: 1;
+  }
+
+  .hero-lead {
+    max-width: 520px;
+    font-size: 19px;
+    color: var(--color-text-muted);
   }
 
   /*
-    Entrance on load: the photo settles from a slight zoom while the
+    The photo in an arched frame, with a thin sage outline of the same arch
+    set slightly behind it for depth.
+  */
+  .hero-visual {
+    position: relative;
+    justify-self: center;
+    width: 100%;
+    max-width: 500px;
+  }
+
+  .hero-visual::before {
+    content: "";
+    position: absolute;
+    inset: -16px 16px 16px -16px;
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-arch);
+    opacity: 0.45;
+  }
+
+  .hero-media {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    max-height: calc(100svh - var(--header-height) - 120px);
+    margin-inline: auto;
+    overflow: hidden;
+    border-radius: var(--radius-arch);
+  }
+
+  /*
+    Entrance on load: the photo settles from a slight zoom while the badges,
     headline, text and buttons rise in one after another. Only with the
     "motion" class (Base.astro), so reduced motion and no-JS see it still.
   */
@@ -471,16 +455,24 @@ const featuredClasses = classes.filter(({ id }) =>
     animation: hero-settle 2.6s var(--ease-soft) both;
   }
 
+  :global(.motion) .hero-visual {
+    animation: hero-rise 1.3s var(--ease-soft) 0.1s both;
+  }
+
   :global(.motion) .hero-content > * {
     animation: hero-rise 1.1s var(--ease-soft) both;
   }
 
   :global(.motion) .hero-content > :nth-child(2) {
-    animation-delay: 0.15s;
+    animation-delay: 0.12s;
   }
 
   :global(.motion) .hero-content > :nth-child(3) {
-    animation-delay: 0.3s;
+    animation-delay: 0.24s;
+  }
+
+  :global(.motion) .hero-content > :nth-child(4) {
+    animation-delay: 0.36s;
   }
 
   @keyframes hero-settle {
@@ -503,21 +495,46 @@ const featuredClasses = classes.filter(({ id }) =>
     }
   }
 
-  /*
-    Phones: the bottom bar slides away while the hero buttons are visible, so
-    the hero fills the whole screen. The bottom padding still clears the bar,
-    for browsers without JavaScript where it stays put.
-  */
-  @media (max-width: 760px) {
-    .hero-content {
-      padding-bottom: calc(var(--mobile-bar-height) + 24px);
+  /* Tablet and phone: text first, the photo below it */
+  @media (max-width: 860px) {
+    .hero {
+      grid-template-columns: 1fr;
+      padding-block: 24px 0;
+    }
+
+    .hero-visual {
+      max-width: 420px;
+      padding-inline: 16px;
+    }
+
+    .hero-media {
+      max-height: none;
     }
   }
 
-  .hero-lead {
-    max-width: 560px;
-    font-size: 19px;
-    color: var(--color-text-light);
+  @media (max-width: 760px) {
+    .hero h1 {
+      font-size: clamp(44px, 12vw, 64px);
+    }
+
+    .hero-lead {
+      font-size: 17px;
+    }
+  }
+
+  /* The smallest phones (320px): tighter, so the buttons still fit the first screen */
+  @media (max-width: 380px) {
+    .hero-content {
+      gap: 16px;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+    }
+
+    .hero-lead {
+      font-size: 16px;
+    }
   }
 
   /* --- 2. Krótko o studiu --- */
@@ -528,6 +545,7 @@ const featuredClasses = classes.filter(({ id }) =>
     gap: 20px;
     max-width: var(--width-text);
     margin-inline: auto;
+    /* Follows the hero straight away, so one regular section gap is enough */
     padding: var(--space-section) var(--space-inline) clamp(48px, 6vw, 72px);
     text-align: center;
   }
@@ -562,7 +580,7 @@ const featuredClasses = classes.filter(({ id }) =>
 
   .fact-value {
     font-family: var(--font-heading);
-    font-size: 56px;
+    font-size: clamp(56px, 6vw, 84px);
     line-height: 1;
     color: var(--color-accent);
   }
@@ -734,7 +752,7 @@ const featuredClasses = classes.filter(({ id }) =>
     aspect-ratio: 4 / 5;
     max-height: 620px;
     overflow: hidden;
-    border-radius: var(--radius-card);
+    border-radius: var(--radius-arch);
   }
 
   .teacher-name {
@@ -755,100 +773,107 @@ const featuredClasses = classes.filter(({ id }) =>
 
   /* --- 7. Opinie --- */
   .reviews {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: 40px;
     padding-block: var(--space-section);
+    overflow: hidden;
+    background: var(--color-deep);
+    color: var(--color-text-light);
   }
 
-  .reviews-head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
+  .reviews-bg {
+    position: absolute;
+    inset: 0;
   }
 
-  .reviews-nav {
-    display: flex;
-    gap: 10px;
+  /* Deep sage over the photo, so the cream text always reads */
+  .reviews-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(36 52 40 / 84%);
   }
 
-  .arrow {
+  .reviews-head,
+  .reviews-more {
+    position: relative;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    width: var(--touch-target);
-    height: var(--touch-target);
-    background: transparent;
-    border: 1px solid var(--color-text);
-    border-radius: var(--radius-pill);
-    color: var(--color-text);
-    cursor: pointer;
-    transition:
-      background-color 0.25s ease,
-      color 0.25s ease,
-      opacity 0.25s ease;
+    gap: 12px;
+    text-align: center;
   }
 
-  .arrow:hover:not(:disabled) {
-    background: var(--color-text);
-    color: var(--color-bg);
+  .reviews-score {
+    font-size: 17px;
+    opacity: 0.9;
   }
 
-  .arrow:disabled {
-    cursor: default;
-    opacity: 0.3;
+  .stars {
+    color: #f3d27a;
+    letter-spacing: 3px;
   }
 
-  /*
-    Full-bleed track whose first card lines up with the page container.
-    The side padding is the container's margin plus its own padding.
-  */
-  .reviews-track {
-    --edge: max(var(--space-inline), calc((100% - var(--width-page)) / 2 + var(--space-inline)));
-    display: grid;
-    grid-auto-columns: min(85%, 440px);
-    grid-auto-flow: column;
-    gap: 16px;
-    margin: 0;
-    padding: 4px var(--edge) 16px;
+  .marquee {
+    position: relative;
     overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-padding-inline: var(--edge);
-    scroll-snap-type: x mandatory;
     scrollbar-width: none;
+    /* Cards fade out at both edges instead of being cut */
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  .marquee::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Each card keeps its own height; short reviews don't stretch to the longest */
+  .marquee-track {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    width: max-content;
+    margin: 0;
+    padding: 0 var(--space-inline);
     list-style: none;
   }
 
-  .reviews-track::-webkit-scrollbar {
-    display: none;
+  /* With motion on (Base.astro), the rows drift by themselves */
+  :global(.motion) .marquee {
+    overflow: hidden;
+  }
+
+  :global(.motion) .marquee-track {
+    animation: marquee 90s linear infinite;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
   }
 
   .review-card {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
+    width: min(420px, 78vw);
     padding: 28px;
-    background: var(--color-card);
-    border-radius: var(--radius-card);
-    scroll-snap-align: start;
-  }
-
-  .review-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 4px 16px;
-  }
-
-  .stars {
-    color: var(--color-accent);
-    font-size: 16px;
-    letter-spacing: 3px;
+    background: rgb(255 255 255 / 8%);
+    border: 1px solid rgb(255 255 255 / 16%);
+    border-radius: 16px;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
   }
 
   .review-quote {
+    flex: 1;
     margin: 0;
     font-family: var(--font-heading);
     font-style: italic;
@@ -857,23 +882,19 @@ const featuredClasses = classes.filter(({ id }) =>
   }
 
   .review-author {
-    font-size: 15px;
-    color: var(--color-text-subtle);
+    font-size: 14px;
+    opacity: 0.75;
   }
 
-  /*
-    Phones swipe, so the arrows would only take up room. Cards keep the
-    longest one's height: a shorter card with its own height would leave an
-    empty band of beige under it.
-  */
   @media (max-width: 760px) {
-    .reviews-nav {
-      display: none;
-    }
-
     .review-quote {
       font-size: 17px;
     }
+  }
+
+  /* White outline button on the dark section */
+  .reviews-more :global(.button.outline) {
+    color: var(--color-text-light);
   }
 
   /* --- 8. Wydarzenie --- */

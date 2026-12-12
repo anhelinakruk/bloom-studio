@@ -1,14 +1,19 @@
 ---
 import type { ClassItem } from "../data/classes";
+import { link } from "../data/link";
 
 interface Props {
   item: ClassItem;
 }
 
 const { item } = Astro.props;
+
+// The whole card links to the class's full description on /zajecia
+const Tag = item.id ? "a" : "article";
+const href = item.id ? link(`/zajecia#${item.id}`) : undefined;
 ---
 
-<article class="card">
+<Tag class="card" href={href}>
   <h3>{item.name}</h3>
   {item.format && <span class="format">{item.format}</span>}
   <div class="meta">
@@ -17,7 +22,17 @@ const { item } = Astro.props;
     {item.duration && <span>Czas trwania: {item.duration}</span>}
   </div>
   <p class="description">{item.text}</p>
-</article>
+  {
+    item.id && (
+      <span class="more">
+        Więcej o zajęciach
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </span>
+    )
+  }
+</Tag>
 
 <style>
   .card {
@@ -27,6 +42,37 @@ const { item } = Astro.props;
     padding: 28px;
     background: var(--color-card);
     border-radius: var(--radius-card);
+    color: var(--color-text);
+    text-decoration: none;
+    transition:
+      box-shadow 0.4s cubic-bezier(0.22, 0.61, 0.36, 1),
+      transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  /* Linked cards lift a little and the arrow nudges right */
+  a.card:hover {
+    color: var(--color-text);
+    box-shadow: 0 18px 40px rgb(43 42 39 / 10%);
+    transform: translateY(-4px);
+  }
+
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 6px;
+    color: var(--color-accent);
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .more svg {
+    transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  a.card:hover .more svg {
+    transform: translateX(4px);
   }
 
   .format {

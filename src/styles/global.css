@@ -4,6 +4,7 @@
 */
 
 @import "./tokens.css";
+@import "./fonts.css";
 
 *,
 *::before,
@@ -19,6 +20,8 @@ html {
 
 body {
   margin: 0;
+  /* The arches run a little wider than the screen for smooth ends */
+  overflow-x: clip;
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);
@@ -175,6 +178,111 @@ summary::-webkit-details-marker {
   text-wrap: balance;
 }
 
+/* One word of a heading set in sage italic, e.g. "Pilates <em>i</em> barre" */
+:where(h1, h2) em {
+  color: var(--color-accent);
+  font-style: italic;
+}
+
+/*
+  Subpage title: a small sage arch above it, the brand's shape, so a page
+  that opens with text alone still has a point of focus.
+*/
+.page-head::before {
+  content: "";
+  width: 52px;
+  height: 32px;
+  margin-bottom: -6px;
+  border: 1.5px solid var(--color-accent);
+  border-bottom: 0;
+  border-radius: 26px 26px 0 0;
+  opacity: 0.7;
+}
+
+/* Small pill facts, e.g. address and Google rating */
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: inherit;
+  gap: 8px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.25s ease;
+}
+
+.badge:hover {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.badge-star {
+  color: #d9a93a;
+}
+
+.page-head .badges {
+  justify-content: center;
+}
+
+/*
+  Upright photo in an arched frame, with a thin sage outline of the same arch
+  set slightly behind it. Markup: .arch-frame > .arch-photo > <Photo>.
+*/
+.arch-frame {
+  position: relative;
+}
+
+.arch-frame::before {
+  content: "";
+  position: absolute;
+  inset: -14px 14px 14px -14px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-arch);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.arch-photo {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-arch);
+}
+
+/* Deep sage band for one section per page: a strong change of rhythm */
+.section-deep {
+  background: var(--color-deep);
+  color: rgb(247 244 239 / 82%);
+}
+
+.section-deep :where(h1, h2, h3) {
+  color: var(--color-text-light);
+}
+
+.section-deep :where(h1, h2, h3) em {
+  color: #b9cdb7;
+}
+
+.section-deep :where(.muted, .subtle, .strong-text) {
+  color: rgb(247 244 239 / 78%);
+}
+
+.section-deep :where(a:not(.button)) {
+  color: var(--color-text-light);
+}
+
 /*
   One breakpoint for the whole site: below 760px the layout switches to the
   phone version (collapsible menu, sticky bottom bar). Media queries cannot
@@ -252,7 +360,78 @@ summary::-webkit-details-marker {
   }
 }
 
+/*
+  Page transitions: moving between pages cross-fades instead of flashing
+  white, and the new page rises in slightly. Native to the browser (no JS);
+  browsers without support simply load the page as before. The header and
+  the phone's bottom bar are named so they stay put while the content fades.
+*/
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: page-out 0.3s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/*
+  Text links: the underline slides away to the right and comes back in from
+  the left on hover. Drawn as a background so it can animate.
+*/
+:where(.bold-link, .details-link, .more) {
+  padding-bottom: 2px;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 100% 1px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  :where(.bold-link, .details-link, .more):hover {
+    animation: underline-swipe 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+}
+
+@keyframes underline-swipe {
+  0% {
+    background-position: 100% 100%;
+    background-size: 100% 1px;
+  }
+  45% {
+    background-position: 100% 100%;
+    background-size: 0% 1px;
+  }
+  55% {
+    background-position: 0 100%;
+    background-size: 0% 1px;
+  }
+  100% {
+    background-position: 0 100%;
+    background-size: 100% 1px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
   *,
   *::before,
   *::after {

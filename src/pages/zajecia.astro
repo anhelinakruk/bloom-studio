@@ -4,7 +4,7 @@ import Button from "../components/Button.astro";
 import Photo from "../components/Photo.astro";
 import PhotoPlaceholder from "../components/PhotoPlaceholder.astro";
 import { studio } from "../data/studio";
-import { classes, pregnancyPilates } from "../data/classes";
+import { classes, notSureWhere, pregnancyPilates } from "../data/classes";
 
 import roomPhoto from "../images/sala-z-matami.jpg";
 
@@ -54,22 +54,69 @@ const week = [
   },
 ];
 
-// Waiting on Dayana's price list.
-const prices = [
-  { label: "Pierwsze zajęcia grupowe", value: "0 zł" },
-  { label: "Jedno wejście", value: "[__] zł" },
-  { label: "Karnet miesięczny", value: "[__] zł" },
-  { label: "Reformer, jedna osoba", value: "[__] zł" },
-  { label: "Reformer, dwie osoby", value: "[__] zł" },
-  { label: "Taniec dla dzieci", value: "[__] zł" },
+// Dayana's price list from "wsad do strony.docx" (12.12.2026), as she wrote it
+const priceGroups = [
+  {
+    title: "Barre",
+    rows: [
+      ["Jednorazowe", "70 zł / osoba"],
+      ["Karnet 1x w tygodniu (miesiąc)", "220 zł / osoba"],
+      ["Karnet 2x w tygodniu (miesiąc)", "380 zł / osoba"],
+    ],
+  },
+  {
+    title: "Pilates mata / Spokojny umysł / Stretching",
+    rows: [
+      ["Jednorazowe", "60 zł / osoba"],
+      ["Karnet 1x w tygodniu (miesiąc)", "195 zł / osoba"],
+      ["Karnet 2x w tygodniu (miesiąc)", "350 zł / osoba"],
+    ],
+  },
+  {
+    title: "Barre + pilates / spokojny umysł",
+    rows: [
+      ["Karnet (miesiąc): 1x barre + 1x pilates / spokojny umysł", "360 zł / osoba"],
+      ["Karnet barre + mata + spokojny umysł (miesiąc)", "545 zł / osoba"],
+    ],
+  },
+  {
+    title: "Reformer (50 min)",
+    note: "Zajęcia indywidualne / duet (reformer + mata / spine corrector / krzesło)",
+    rows: [
+      ["Jednorazowe", "180 zł"],
+      ["Karnet 4 wejścia (4 tygodnie)", "680 zł"],
+    ],
+  },
+  {
+    title: "Karnet + reformer",
+    rows: [
+      ["Pilates mata + 2x reformer (miesiąc)", "510 zł"],
+      ["Barre + 2x reformer (miesiąc)", "540 zł"],
+      ["Barre + pilates + 2x reformer (miesiąc)", "680 zł"],
+      ["Pilates 1x w tygodniu + reformer 1x w tygodniu", "190 zł + 149 zł / 1 h na reformerze"],
+    ],
+  },
+  {
+    title: "High Heels / zajęcia taneczne dla dzieci i młodzieży",
+    rows: [
+      ["Zajęcia indywidualne", "120 zł / godzina"],
+      ["W duecie / trio", "200 zł / godzina"],
+      ["Taniec grupa (5 osób)", "230 zł / miesiąc"],
+      [
+        "Dziecko taniec grupa + mama sprzęt (podczas zajęć tanecznych dziecka)",
+        "230 zł karnet + 149 zł / 1 h na sprzęcie",
+      ],
+    ],
+  },
 ];
 
 const notes = [
-  "Na zajęciach jest najwyżej sześć osób, w tańcu dla dzieci pięcioro.",
+  "Na zajęciach jest maksymalnie sześć osób, w tańcu dla dzieci pięcioro.",
   "Grupa rusza, gdy zapiszą się co najmniej cztery osoby.",
-  "Pierwsze zajęcia grupowe są bezpłatne, także taniec dla dzieci. Oferta nie obejmuje reformera ani indywidualnych treningów dla kobiet w ciąży.",
-  "Co zabrać: [DO UZUPEŁNIENIA]",
-  "Odwołanie zajęć: [DO UZUPEŁNIENIA]",
+  "Pierwsze zajęcia grupowe są bezpłatne, także taniec dla dzieci. Zajęcia indywidualne na sprzęcie lub dla kobiet w ciąży nie wliczają się w promocję.",
+  "Okres wypowiedzenia wynosi dwa tygodnie.",
+  "Co zabrać: wygodny strój.",
+  "Odwołanie zajęć: można zgłosić nieobecność maksymalnie 3 godziny przed zajęciami, nieobecność można odrobić w ciągu dwóch tygodni na dowolnych zajęciach.",
 ];
 ---
 
@@ -85,7 +132,7 @@ const notes = [
   <section class="container intro">
     <div class="intro-text">
       <div class="intro-heading">
-        <h1 class="intro-title">Zajęcia i&nbsp;cennik</h1>
+        <h1 class="intro-title">Zajęcia <em>i</em>&nbsp;cennik</h1>
         <nav class="section-nav" aria-label="Na tej stronie">
           <a href="#zajecia">Zajęcia</a>
           <span aria-hidden="true">·</span>
@@ -94,30 +141,34 @@ const notes = [
           <a href="#grafik">Grafik</a>
         </nav>
       </div>
+      {/* Dayana's text */}
       <p class="muted lead">
-        Pilates na macie i na reformerze, barre, stretching, High Heels i taniec dla dzieci.
-        Zajęcia grupowe liczą najwyżej sześć osób. Na reformerze ćwiczysz indywidualnie lub w duecie.
+        Klasyczny pilates na macie w kameralnych 6-osobowych grupach, Barre oraz Trening Spokojnego
+        Umysłu, High Heels oraz zajęcia taneczne dla dzieci. Zajęcia indywidualne lub w duecie na
+        sprzętach (reformer, krzesło, spine corrector, cadillac).
       </p>
       <div class="free">
         <span class="free-value">0 zł</span>
         <span class="free-label">za pierwsze zajęcia grupowe,<br />także taniec dla dzieci</span>
       </div>
       <div class="buttons">
-        <Button href={studio.bookingUrl}>Zobacz grafik i zapisz się</Button>
+        <Button arrow href={studio.bookingUrl}>Zobacz grafik i zapisz się</Button>
       </div>
     </div>
-    <div class="intro-photo">
-      <Photo
-        src={roomPhoto}
-        alt="Sala Bloom Studio przygotowana do zajęć: szałwiowe maty z kołami do pilatesu, zielona ściana z logo."
-        sizes="(max-width: 760px) 100vw, 45vw"
-        position="50% 60%"
-        loading="eager"
-      />
+    <div class="intro-photo arch-frame">
+      <div class="arch-photo">
+        <Photo
+          src={roomPhoto}
+          alt="Sala Bloom Studio przygotowana do zajęć: szałwiowe maty z kołami do pilatesu, zielona ściana z logo."
+          sizes="(max-width: 760px) 100vw, 45vw"
+          position="50% 60%"
+          loading="eager"
+        />
+      </div>
     </div>
   </section>
 
-  <section class="panel">
+  <section class="section-deep">
     <div class="container week-inner">
       <div class="section-head">
         <h2 id="grafik">Tydzień w&nbsp;Bloom</h2>
@@ -179,7 +230,27 @@ const notes = [
                 {item.duration && <span class="subtle">Czas trwania: {item.duration}</span>}
               </div>
               <div class="class-description">
-                <p class="strong-text">{item.text}</p>
+                <p class:list={["strong-text", { tagline: item.details }]}>{item.text}</p>
+                {item.details?.paragraphs?.map((paragraph) => (
+                  <p class="strong-text">{paragraph}</p>
+                ))}
+                {item.details?.benefitsTitle && (
+                  <h4 class="benefits-title">{item.details.benefitsTitle}</h4>
+                )}
+                {item.details?.benefits && (
+                  <ul class="benefits">
+                    {item.details.benefits.map((benefit) => (
+                      <li>
+                        {benefit.lead && <strong>{benefit.lead}</strong>} {benefit.text}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {item.details?.forWhom && (
+                  <p class="strong-text">
+                    <strong>Dla kogo są te zajęcia?</strong> {item.details.forWhom}
+                  </p>
+                )}
                 {item === pregnancyPilates && (
                   <div>
                     <Button href={studio.smsHref} variant="light">Zapytaj o zajęcia</Button>
@@ -187,7 +258,7 @@ const notes = [
                 )}
                 {item.id === "reformer" && (
                   <div>
-                    <Button href={studio.smsHref} variant="light">Umów reformer</Button>
+                    <Button href={studio.smsHref} variant="light">Umów trening</Button>
                   </div>
                 )}
               </div>
@@ -196,22 +267,38 @@ const notes = [
         ))
       }
     </div>
+    <aside class="not-sure">
+      <h3>{notSureWhere.title}</h3>
+      <p class="strong-text">{notSureWhere.text}</p>
+      <div>
+        <Button href={studio.smsHref} variant="light">Napisz SMS</Button>
+      </div>
+    </aside>
   </section>
 
   <section class="panel">
     <div class="container info">
-      <div class="info-block">
+      <div class="section-head">
         <h2 id="cennik">Cennik</h2>
-        <dl class="prices">
-          {
-            prices.map((price) => (
-              <div class="price-row">
-                <dt>{price.label}</dt>
-                <dd>{price.value}</dd>
-              </div>
-            ))
-          }
-        </dl>
+        <p class="muted">Pierwsze zajęcia grupowe: <strong>0 zł</strong></p>
+      </div>
+      <div class="price-grid">
+        {
+          priceGroups.map((group) => (
+            <div class="price-card">
+              <h3 class="price-title">{group.title}</h3>
+              {group.note && <p class="price-note">{group.note}</p>}
+              <dl class="prices">
+                {group.rows.map(([label, value]) => (
+                  <div class="price-row">
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))
+        }
       </div>
       <div class="info-block">
         <h2>Dobrze wiedzieć</h2>
@@ -227,7 +314,7 @@ const notes = [
             Reformer umawiamy <a href={studio.smsHref}>SMS-em</a> lub telefonicznie:&nbsp;<a href={studio.phoneHref}>{studio.phone}</a>.
           </p>
         </div>
-        <Button href={studio.bookingUrl} variant="light">Grafik zajęć grupowych</Button>
+        <Button arrow href={studio.bookingUrl} variant="light">Grafik zajęć grupowych</Button>
       </div>
     </div>
   </section>
@@ -306,12 +393,11 @@ const notes = [
     color: var(--color-text-strong);
   }
 
+  /* Arched frame (.arch-frame in global.css), like the home page photo */
   .intro-photo {
     flex: 1 1 360px;
-    max-width: 540px;
+    max-width: 500px;
     aspect-ratio: 4 / 5;
-    overflow: hidden;
-    border-radius: var(--radius-card);
   }
 
   /*
@@ -320,8 +406,9 @@ const notes = [
   */
   @media (max-width: 880px) {
     .intro-photo {
-      max-width: none;
-      aspect-ratio: 4 / 3;
+      width: calc(100% - 28px);
+      max-width: 420px;
+      margin-inline: auto;
     }
   }
   /* --- Tydzień --- */
@@ -338,6 +425,7 @@ const notes = [
     gap: 16px;
   }
 
+  /* White day cards on deep sage (.section-deep): text colours set back */
   .day {
     display: flex;
     flex-direction: column;
@@ -345,6 +433,15 @@ const notes = [
     padding: 28px;
     background: var(--color-card);
     border-radius: var(--radius-card);
+    color: var(--color-text);
+  }
+
+  .day .day-name {
+    color: var(--color-text);
+  }
+
+  .day .subtle {
+    color: var(--color-text-subtle);
   }
 
   .day-head {
@@ -394,11 +491,13 @@ const notes = [
     border-top: 1px solid var(--color-border-strong);
   }
 
+  /* Stays a fixed 4:5 arch at the top, however long the description runs */
   .class-photo {
     flex: 0 0 200px;
+    align-self: flex-start;
     aspect-ratio: 4 / 5;
     overflow: hidden;
-    border-radius: var(--radius-card);
+    border-radius: var(--radius-arch);
   }
 
   .class-row:last-child {
@@ -444,8 +543,49 @@ const notes = [
     display: flex;
     flex: 2 1 340px;
     flex-direction: column;
-    gap: 18px;
-    max-width: 640px;
+    gap: 14px;
+    max-width: 680px;
+  }
+
+  /* Dayana's one-line summary above her full description */
+  .tagline {
+    font-family: var(--font-heading);
+    font-size: 21px;
+    font-style: italic;
+    line-height: 1.35;
+  }
+
+  .benefits-title {
+    margin: 6px 0 0;
+    font-size: 17px;
+  }
+
+  .benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding-left: 20px;
+    color: var(--color-text-strong);
+  }
+
+  .benefits li::marker {
+    color: var(--color-accent);
+  }
+
+  .not-sure {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    max-width: 760px;
+    padding: 32px;
+    background: var(--color-panel-green);
+    border-radius: var(--radius-card);
+  }
+
+  .not-sure h3 {
+    font-size: 28px;
   }
 
   /* On a phone the photo goes full width above the text, in a wider crop */
@@ -453,6 +593,7 @@ const notes = [
     .class-photo {
       flex-basis: 100%;
       aspect-ratio: 4 / 3;
+      border-radius: var(--radius-card);
     }
   }
 
@@ -500,16 +641,43 @@ const notes = [
 
   .info-block {
     display: flex;
-    flex: 1 1 360px;
+    flex: 1 1 100%;
     flex-direction: column;
     gap: 24px;
   }
 
-  .prices {
-    margin: 0;
-    padding: 8px 28px;
+  .info > .section-head {
+    flex: 1 1 100%;
+  }
+
+  .price-grid {
+    display: grid;
+    flex: 1 1 100%;
+    /* Two cards a row: the package names are long and need the width */
+    grid-template-columns: repeat(auto-fill, minmax(min(480px, 100%), 1fr));
+    gap: 16px;
+  }
+
+  .price-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 24px 28px 12px;
     background: var(--color-card);
     border-radius: var(--radius-card);
+  }
+
+  .price-title {
+    font-size: 24px;
+  }
+
+  .price-note {
+    color: var(--color-text-subtle);
+    font-size: 14px;
+  }
+
+  .prices {
+    margin: 0;
   }
 
   .price-row {
@@ -523,10 +691,13 @@ const notes = [
     border-top: 1px solid var(--color-border);
   }
 
+  /* Long values (e.g. "230 zł karnet + 149 zł / 1 h") wrap under a narrow card */
   .price-row dd {
+    flex-shrink: 0;
+    max-width: 45%;
     margin: 0;
     font-weight: 700;
-    white-space: nowrap;
+    text-align: right;
   }
 
   .notes {

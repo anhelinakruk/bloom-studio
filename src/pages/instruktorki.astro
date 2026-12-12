@@ -7,14 +7,16 @@ import basiaPhoto from "../images/basia-portret.jpg";
 
 /*
   Two equal instructors, Dayana slightly ahead as the founder: she comes
-  first and her certificates get their own panel. Only the three courses in
-  the brief are listed; the rest waits for Dayana's list, not guesses.
+  first and her qualifications get their own panel. Her text and the schools
+  come from "wsad do strony.docx" (12.12.2026); the barre and reformer
+  courses from the brief.
 */
-const certificates = [
-  { name: "Kurs instruktorski Barre", details: "[organizator, rok]" },
-  { name: "Pilates Reformer I", details: "[organizator, rok]" },
-  { name: "Pilates Reformer III", details: "[organizator, rok]" },
-  { name: "[DO UZUPEŁNIENIA: pozostałe certyfikaty]", details: "[organizator, rok]" },
+const certificates: { name: string; details?: string }[] = [
+  { name: "MyPilates Method" },
+  { name: "Pilango", details: "praca z reformerem, krzesłem i spine correctorem" },
+  { name: "Szkolenia z biomechaniki", details: "u Dagmary Czeran" },
+  { name: "Kurs instruktorski Barre" },
+  { name: "Pilates Reformer I i III" },
 ];
 ---
 
@@ -53,35 +55,38 @@ const certificates = [
           <dd>poniedziałki i środy</dd>
         </div>
       </dl>
+      {/* Dayana's own text (12.12.2026) */}
       <p class="strong-text">
-        Taniec jest ze mną od dzieciństwa. Dziś dzielę się nim jako instruktorka: uczę tańca
-        dzieci i kobiety, prowadzę też pilates i barre. Mam za sobą kursy instruktorskie z barre
-        i z pilatesu na reformerze.
+        Od dziecka jestem związana z tańcem – jako instruktorka pracowałam m.in. w Egurrola Dance
+        Studio i Setenta, szkoląc się u polskich i zagranicznych pedagogów. Pilates pojawił się w
+        moim życiu jako narzędzie do budowania silnego, zdrowego ciała i szybko stał się moją
+        największą pasją.
       </p>
       <p class="strong-text">
-        Na co dzień pracuję jako Account Manager w branży IT, kocham sport, a przede wszystkim
-        jestem mamą. Bloom założyłam z myślą o kobietach, żeby miały miejsce, w którym zadbają o
-        ciało i o ducha i mogą się rozwijać.
+        Kwalifikacje zdobywałam w renomowanych szkołach (MyPilates Method, Pilango – praca z
+        reformerem, krzesłem i spine correctorem), a swoją wiedzę o bezpiecznym ruchu pogłębiałam
+        podczas szkoleń z biomechaniki u Dagmary Czeran.
       </p>
       <p class="strong-text">
-        Jeśli to Twój pierwszy raz na pilatesie, nic się nie stało. Pokażę, poprawię,
-        powtórzymy.
+        W Bloom Studio łączę taneczną lekkość i precyzję z głęboką wiedzą o anatomii. Pracuję
+        wyłącznie w małych, 6-osobowych grupach, bo wierzę, że prawdziwa zmiana zaczyna się tam,
+        gdzie instruktor widzi człowieka, a nie tylko tłum na sali.
       </p>
     </div>
   </section>
 
-  <section class="panel">
+  <section class="section-deep">
     <div class="container certificates">
       <div class="section-head">
-        <h2>Certyfikaty Dayany</h2>
-        <p class="muted">Kursy instruktorskie, które Dayana ukończyła.</p>
+        <h2>Kwalifikacje Dayany</h2>
+        <p class="muted">Szkoły i szkolenia, w których Dayana zdobywała kwalifikacje.</p>
       </div>
       <ul class="certificate-list">
         {
           certificates.map((item) => (
             <li class="certificate">
               <span class="certificate-name">{item.name}</span>
-              <span class="subtle">{item.details}</span>
+              {item.details && <span class="subtle">{item.details}</span>}
             </li>
           ))
         }
@@ -149,7 +154,7 @@ const certificates = [
     flex: 0 1 440px;
     aspect-ratio: 4 / 5;
     overflow: hidden;
-    border-radius: var(--radius-card);
+    border-radius: var(--radius-arch);
   }
 
   .profile-text {
@@ -202,7 +207,13 @@ const certificates = [
     padding: 8px 28px;
     background: var(--color-card);
     border-radius: var(--radius-card);
+    color: var(--color-text);
     list-style: none;
+  }
+
+  /* The white list sits on deep sage, so its grey text is set back explicitly */
+  .certificate-list .subtle {
+    color: var(--color-text-subtle);
   }
 
   .certificate {

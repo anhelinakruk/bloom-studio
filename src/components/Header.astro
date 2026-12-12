@@ -5,12 +5,6 @@ import { navLinks, navMenu } from "../data/nav";
 import Button from "./Button.astro";
 import Logo from "./Logo.astro";
 
-interface Props {
-  overlay?: boolean;
-}
-
-const { overlay = false } = Astro.props;
-
 // The built site may serve a page as "/zajecia/", so the trailing slash is ignored
 const path = pagePath(Astro.url.pathname);
 const current = (href: string) => (path === href ? "page" : undefined);
@@ -18,11 +12,11 @@ const current = (href: string) => (path === href ? "page" : undefined);
 
 <header class="header">
   <div class="container top-bar">
-    <a href={link("/")} class="logo">
-      <Logo height="44px" />
+    <a href={link("/")} class="logo pill">
+      <Logo height="34px" />
     </a>
 
-    <nav class="nav" aria-label="Menu główne">
+    <nav class="nav pill" aria-label="Menu główne">
       {
         navMenu.map((item) =>
           "children" in item ? (
@@ -63,8 +57,11 @@ const current = (href: string) => (path === href ? "page" : undefined);
           ),
         )
       }
-      <Button href={studio.bookingUrl}>Grafik i zapisy</Button>
     </nav>
+
+    <div class="cta">
+      <Button href={studio.bookingUrl}>Grafik i zapisy</Button>
+    </div>
 
     {/*
       Both menus are <details>, so they open and close with no JavaScript.
@@ -79,7 +76,7 @@ const current = (href: string) => (path === href ? "page" : undefined);
         <Button href={studio.bookingUrl}>Grafik i zapisy</Button>
       </span>
       <details class="menu">
-        <summary class="menu-button">
+        <summary class="menu-button pill">
           <span class="sr-only">Menu</span>
           <svg
             aria-hidden="true"
@@ -122,24 +119,15 @@ const current = (href: string) => (path === href ? "page" : undefined);
   </div>
 </header>
 
-{/*
-  On the home page the header lies transparent over the hero photo and turns
-  solid once the page scrolls. `at-top` is only ever set here, so without
-  JavaScript the header simply stays solid. Inline, so it runs before the
-  first paint and the header doesn't flash solid on load.
-*/}
-{
-  overlay && (
-    <script is:inline>
-      (() => {
-        const header = document.currentScript.previousElementSibling;
-        const update = () => header.classList.toggle("at-top", window.scrollY < 40);
-        update();
-        window.addEventListener("scroll", update, { passive: true });
-      })();
-    </script>
-  )
-}
+{/* The pills get a soft shadow once the page has scrolled under them */}
+<script is:inline>
+  (() => {
+    const header = document.currentScript.previousElementSibling;
+    const update = () => header.classList.toggle("is-scrolled", window.scrollY > 24);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+  })();
+</script>
 
 <script>
   const menus = document.querySelectorAll<HTMLDetailsElement>(".menu, .dropdown");
@@ -157,73 +145,81 @@ const current = (href: string) => (path === href ? "page" : undefined);
 </script>
 
 <style>
+  /*
+    Floating header: no bar, just three cream pills (logo, menu, booking)
+    that hover over the page. They read on the hero photo and on cream alike.
+  */
   .header {
     position: sticky;
     top: 0;
     z-index: 5;
+    view-transition-name: site-header;
     height: var(--header-height);
-    background: var(--color-bg);
-    border-bottom: 1px solid var(--color-border);
-    transition:
-      background-color 0.3s ease,
-      border-color 0.3s ease;
-  }
-
-  /* --- Transparent over the hero photo (home page, before scrolling) --- */
-  .header.at-top {
-    background: transparent;
-    border-bottom-color: transparent;
-  }
-
-  .at-top .logo,
-  .at-top .nav-link,
-  .at-top .menu-button {
-    color: #fff;
-  }
-
-  /* White outline on the photo, like the hero's "Zadzwoń" button */
-  .at-top .menu-button {
-    border-color: #fff;
-  }
-
-  /* The usual green hover would be hard to read on the photo */
-  .at-top .nav-link:hover {
-    color: #fff;
-    opacity: 0.75;
-  }
-
-  .logo,
-  .nav-link,
-  .menu-button {
-    transition:
-      color 0.3s ease,
-      background-color 0.3s ease,
-      border-color 0.3s ease,
-      opacity 0.2s ease;
+    pointer-events: none;
   }
 
   .top-bar {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
-    gap: 20px;
+    gap: 16px;
     height: 100%;
+  }
+
+  .top-bar > * {
+    pointer-events: auto;
+  }
+
+  .pill {
+    background: rgb(247 244 239 / 92%);
+    border: 1px solid rgb(43 42 39 / 8%);
+    border-radius: var(--radius-pill);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    transition: box-shadow 0.3s ease;
+  }
+
+  .is-scrolled .pill {
+    box-shadow: 0 8px 24px rgb(43 42 39 / 10%);
   }
 
   .logo {
     display: flex;
-    flex-shrink: 0;
+    align-items: center;
+    justify-self: start;
+    height: 54px;
+    padding: 0 22px;
     color: var(--color-logo);
   }
 
   .nav {
     align-items: center;
-    gap: 30px;
-    font-size: 16px;
+    gap: 4px;
+    height: 48px;
+    padding: 0 8px;
+    font-size: 15px;
   }
 
   .nav-link {
+    display: flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: var(--radius-pill);
     text-decoration: none;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  .nav-link:hover {
+    background: rgb(77 106 82 / 10%);
+    color: var(--color-text);
+  }
+
+  .cta,
+  .compact {
+    justify-self: end;
   }
 
   .nav-link[aria-current="page"],
@@ -243,10 +239,6 @@ const current = (href: string) => (path === href ? "page" : undefined);
     gap: 4px;
   }
 
-  .dropdown-toggle:hover {
-    color: var(--color-accent);
-  }
-
   .chevron {
     transition: transform 0.2s ease;
   }
@@ -255,10 +247,10 @@ const current = (href: string) => (path === href ? "page" : undefined);
     transform: rotate(180deg);
   }
 
-  /* Drops to just below the header's bottom line */
+  /* Drops just below the menu pill */
   .dropdown-panel {
-    left: -22px;
-    top: calc(100% + 22px);
+    left: -8px;
+    top: calc(100% + 14px);
   }
 
   /* Round icon button: three lines, turning into a cross while open */
@@ -266,10 +258,8 @@ const current = (href: string) => (path === href ? "page" : undefined);
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--color-text);
-    border-radius: var(--radius-pill);
+    width: 48px;
+    height: 48px;
   }
 
   .icon-close,
@@ -318,6 +308,7 @@ const current = (href: string) => (path === href ? "page" : undefined);
 
   /* Full menu from 961px; burger (plus booking on a tablet) below that */
   .nav,
+  .cta,
   .compact {
     display: none;
   }
@@ -330,6 +321,22 @@ const current = (href: string) => (path === href ? "page" : undefined);
   @media (min-width: 961px) {
     .nav {
       display: flex;
+    }
+
+    .cta {
+      display: block;
+    }
+  }
+
+  /* Phone and tablet: logo left, buttons right; the menu pill is hidden */
+  @media (max-width: 960px) {
+    .top-bar {
+      grid-template-columns: 1fr auto;
+    }
+
+    .logo {
+      height: 50px;
+      padding: 0 18px;
     }
   }
 
