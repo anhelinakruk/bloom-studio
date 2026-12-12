@@ -1,6 +1,7 @@
 ---
 import type { ClassItem } from "../data/classes";
 import { link } from "../data/link";
+import Photo from "./Photo.astro";
 
 interface Props {
   item: ClassItem;
@@ -14,6 +15,19 @@ const href = item.id ? link(`/zajecia#${item.id}`) : undefined;
 ---
 
 <Tag class="card" href={href}>
+  {
+    "photo" in item && (
+      <div class="card-photo">
+        <Photo
+          src={item.photo}
+          alt={item.alt}
+          sizes="(max-width: 760px) 90vw, 380px"
+          widths={[480, 800]}
+          position={item.position ?? "50% 60%"}
+        />
+      </div>
+    )
+  }
   <h3>{item.name}</h3>
   {item.format && <span class="format">{item.format}</span>}
   <div class="meta">
@@ -56,7 +70,25 @@ const href = item.id ? link(`/zajecia#${item.id}`) : undefined;
     transform: translateY(-4px);
   }
 
+  /* Square, so the arch keeps a round top instead of a flattened dome */
+  .card-photo {
+    aspect-ratio: 1;
+    margin-bottom: 8px;
+    overflow: hidden;
+    border-radius: var(--radius-arch);
+  }
+
+  .card-photo :global(.photo-fill) {
+    transition: transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  a.card:hover .card-photo :global(.photo-fill) {
+    transform: scale(1.04);
+  }
+
+  /* Only as wide as its label, so the underline does not run across the card */
   .more {
+    align-self: flex-start;
     display: inline-flex;
     align-items: center;
     gap: 8px;

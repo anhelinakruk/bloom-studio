@@ -152,7 +152,7 @@ const notes = [
         <span class="free-label">za pierwsze zajęcia grupowe,<br />także taniec dla dzieci</span>
       </div>
       <div class="buttons">
-        <Button arrow href={studio.bookingUrl}>Zobacz grafik i zapisz się</Button>
+        <Button arrow href={studio.bookingUrl}>Zobacz grafik</Button>
       </div>
     </div>
     <div class="intro-photo arch-frame">
@@ -213,7 +213,7 @@ const notes = [
                 <Photo
                   src={item.photo}
                   alt={item.alt}
-                  sizes="(max-width: 760px) 100vw, 220px"
+                  sizes="(max-width: 760px) 100vw, 380px"
                   widths={[440, 800]}
                   position={item.position ?? "50% 75%"}
                 />
@@ -221,7 +221,7 @@ const notes = [
                 <PhotoPlaceholder caption={item.pending} tone="light" />
               )}
             </div>
-            <div class="class-body">
+            <div class="class-description">
               <div class="class-name">
                 <h3>{item.name}</h3>
                 {item.format && <span class="format">{item.format}</span>}
@@ -229,49 +229,67 @@ const notes = [
                 {item.who && <span class="subtle">{item.who}</span>}
                 {item.duration && <span class="subtle">Czas trwania: {item.duration}</span>}
               </div>
-              <div class="class-description">
-                <p class:list={["strong-text", { tagline: item.details }]}>{item.text}</p>
-                {item.details?.paragraphs?.map((paragraph) => (
-                  <p class="strong-text">{paragraph}</p>
-                ))}
-                {item.details?.benefitsTitle && (
-                  <h4 class="benefits-title">{item.details.benefitsTitle}</h4>
-                )}
-                {item.details?.benefits && (
-                  <ul class="benefits">
-                    {item.details.benefits.map((benefit) => (
-                      <li>
-                        {benefit.lead && <strong>{benefit.lead}</strong>} {benefit.text}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {item.details?.forWhom && (
-                  <p class="strong-text">
-                    <strong>Dla kogo są te zajęcia?</strong> {item.details.forWhom}
-                  </p>
-                )}
-                {item === pregnancyPilates && (
-                  <div>
-                    <Button href={studio.smsHref} variant="light">Zapytaj o zajęcia</Button>
-                  </div>
-                )}
-                {item.id === "reformer" && (
-                  <div>
-                    <Button href={studio.smsHref} variant="light">Umów trening</Button>
-                  </div>
-                )}
-              </div>
+              <p class:list={["strong-text", { tagline: item.details }]}>{item.text}</p>
+              {/* The full description in three folds that open one by one, nothing hidden or repeated */}
+              {item.details && (
+                <div class="folds">
+                  <details class="fold">
+                    <summary>Na czym polega</summary>
+                    <div class="fold-body">
+                      {item.details.about.map((paragraph) => (
+                        <p class="strong-text">{paragraph}</p>
+                      ))}
+                    </div>
+                  </details>
+                  <details class="fold">
+                    <summary>Co zyskasz</summary>
+                    <div class="fold-body">
+                      {typeof item.details.benefits === "string" ? (
+                        <p class="strong-text">{item.details.benefits}</p>
+                      ) : (
+                        <ul class="benefits">
+                          {item.details.benefits.map((benefit) => (
+                            <li>
+                              {benefit.lead && <strong>{benefit.lead.replace(/:$/, "")}</strong>}
+                              <span>{benefit.text}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </details>
+                  <details class="fold">
+                    <summary>Dla kogo</summary>
+                    <div class="fold-body">
+                      <p class="strong-text">{item.details.forWhom}</p>
+                    </div>
+                  </details>
+                </div>
+              )}
+              {item === pregnancyPilates && (
+                <div>
+                  <Button href={studio.smsHref} variant="light">Zapytaj o zajęcia</Button>
+                </div>
+              )}
+              {item.id === "reformer" && (
+                <div>
+                  <Button href={studio.smsHref} variant="light">Umów trening</Button>
+                </div>
+              )}
             </div>
           </article>
         ))
       }
     </div>
+    {/* Heading on the left, Dayana's text and the two ways to reach her on the right */}
     <aside class="not-sure">
-      <h3>{notSureWhere.title}</h3>
-      <p class="strong-text">{notSureWhere.text}</p>
-      <div>
-        <Button href={studio.smsHref} variant="light">Napisz SMS</Button>
+      <h3 class="not-sure-title">{notSureWhere.title}</h3>
+      <div class="not-sure-body">
+        <p class="strong-text">{notSureWhere.text}</p>
+        <div class="buttons">
+          <Button href={studio.smsHref}>Napisz SMS</Button>
+          <Button href={studio.phoneHref} variant="light">Zadzwoń: {studio.phone}</Button>
+        </div>
       </div>
     </aside>
   </section>
@@ -484,40 +502,29 @@ const notes = [
   }
 
   .class-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px 48px;
-    padding-block: 32px;
+    display: grid;
+    grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+    align-items: start;
+    gap: 32px clamp(40px, 6vw, 96px);
+    padding-block: clamp(40px, 5vw, 64px);
     border-top: 1px solid var(--color-border-strong);
-  }
-
-  /* Stays a fixed 4:5 arch at the top, however long the description runs */
-  .class-photo {
-    flex: 0 0 200px;
-    align-self: flex-start;
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
-    border-radius: var(--radius-arch);
   }
 
   .class-row:last-child {
     border-bottom: 1px solid var(--color-border-strong);
   }
 
-  /*
-    Name and text wrap inside this column, so on a tablet the text stays next
-    to the photo instead of dropping under it.
-  */
-  .class-body {
-    display: flex;
-    flex: 1 1 300px;
-    flex-wrap: wrap;
-    gap: 16px 48px;
+  /* Stays in view while a long, opened description scrolls past */
+  .class-photo {
+    position: sticky;
+    top: calc(var(--header-height) + 24px);
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: var(--radius-arch);
   }
 
   .class-name {
     display: flex;
-    flex: 1 1 240px;
     flex-direction: column;
     gap: 4px;
     font-size: 15px;
@@ -525,6 +532,7 @@ const notes = [
 
   .class-name h3 {
     margin-bottom: 6px;
+    font-size: clamp(30px, 3vw, 40px);
   }
 
   /* Badge for how a class runs, e.g. one-to-one or in pairs */
@@ -541,57 +549,104 @@ const notes = [
 
   .class-description {
     display: flex;
-    flex: 2 1 340px;
     flex-direction: column;
-    gap: 14px;
-    max-width: 680px;
+    gap: 16px;
+    max-width: 720px;
   }
 
   /* Dayana's one-line summary above her full description */
   .tagline {
     font-family: var(--font-heading);
-    font-size: 21px;
+    font-size: clamp(22px, 2.2vw, 28px);
     font-style: italic;
-    line-height: 1.35;
+    line-height: 1.3;
   }
 
-  .benefits-title {
-    margin: 6px 0 0;
-    font-size: 17px;
+  .folds {
+    margin-top: 12px;
   }
 
   .benefits {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 14px;
     margin: 0;
-    padding-left: 20px;
+    padding: 0;
+    list-style: none;
     color: var(--color-text-strong);
   }
 
-  .benefits li::marker {
-    color: var(--color-accent);
-  }
-
-  .not-sure {
+  /* Each benefit: its title on one line, Dayana's sentence below */
+  .benefits li {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    max-width: 760px;
-    padding: 32px;
-    background: var(--color-panel-green);
+    gap: 2px;
+    padding-left: 18px;
+    border-left: 2px solid var(--color-panel-green);
+  }
+
+  .benefits strong {
+    color: var(--color-text);
+  }
+
+
+
+  .not-sure {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: 24px clamp(32px, 6vw, 96px);
+    margin-top: clamp(16px, 3vw, 40px);
+    padding: clamp(32px, 5vw, 64px);
+    background: var(--color-card);
     border-radius: var(--radius-card);
   }
 
-  .not-sure h3 {
-    font-size: 28px;
+  /* The small arch from the page headings, above the title */
+  .not-sure-title::before {
+    content: "";
+    display: block;
+    width: 52px;
+    height: 32px;
+    margin-bottom: 20px;
+    border: 1.5px solid var(--color-accent);
+    border-bottom: 0;
+    border-radius: 26px 26px 0 0;
+    opacity: 0.7;
   }
 
-  /* On a phone the photo goes full width above the text, in a wider crop */
+  .not-sure-title {
+    font-size: clamp(30px, 3.4vw, 44px);
+    line-height: 1.1;
+  }
+
+  .not-sure-body {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  @media (max-width: 860px) {
+    .not-sure {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Tablet: a narrower photo column */
+  @media (max-width: 1024px) {
+    .class-row {
+      grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+    }
+  }
+
+  /* Phone: one column, the photo above the text in a wider crop */
   @media (max-width: 760px) {
+    .class-row {
+      grid-template-columns: 1fr;
+    }
+
     .class-photo {
-      flex-basis: 100%;
+      position: static;
       aspect-ratio: 4 / 3;
       border-radius: var(--radius-card);
     }

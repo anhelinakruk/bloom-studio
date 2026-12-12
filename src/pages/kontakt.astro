@@ -43,8 +43,16 @@ const formKey: string | null = studio.contactFormKey;
     <div class="column">
       <div class="section-head">
         <h2>Dane kontaktowe</h2>
+        <p class="muted">Adres sali, telefon, e-mail i media społecznościowe.</p>
       </div>
       <div class="channels">
+        <a class="channel channel-link" href={address.mapsHref}>
+          <span class="channel-info">
+            <span class="channel-label">Adres sali</span>
+            <span class="channel-value">{address.street}, {address.postcode} {address.town}</span>
+            <span class="channel-note">Pierwszy budynek, pierwsze piętro</span>
+          </span>
+        </a>
         <div class="channel">
           <div class="channel-info">
             <span class="channel-label">Telefon i SMS</span>
@@ -211,7 +219,6 @@ const formKey: string | null = studio.contactFormKey;
   .contact-block {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
     gap: 56px;
     padding-bottom: var(--space-section);
   }
@@ -232,10 +239,12 @@ const formKey: string | null = studio.contactFormKey;
     font-size: clamp(28px, 3vw, 38px);
   }
 
-  /* The list keeps its own height beside the longer question form. */
+  /* Stretches to the form's height beside it, the rows spread evenly */
   .channels {
     display: flex;
+    flex: 1;
     flex-direction: column;
+    justify-content: space-around;
     padding: 8px clamp(20px, 3vw, 28px);
     background: var(--color-card);
     border: 1px solid var(--color-border);
@@ -268,6 +277,11 @@ const formKey: string | null = studio.contactFormKey;
     color: var(--color-text-subtle);
     font-size: 13px;
     line-height: 1.5;
+  }
+
+  .channel-note {
+    color: var(--color-text-subtle);
+    font-size: 14px;
   }
 
   .channel-value {

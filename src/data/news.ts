@@ -7,7 +7,6 @@
  * style, not copied from the graphics.
  */
 import duetPhoto from "../images/reformery-przy-lampkach.jpg";
-import candlePhoto from "../images/sala-z-matami.jpg";
 import { pregnancyPilates } from "./classes";
 
 /** Split up so the page can show the day large, like a calendar page */
@@ -46,16 +45,6 @@ export const news: readonly NewsItem[] = [
     action: { label: "O zajęciach", kind: "link", href: `/zajecia#${pregnancyPilates.id}` },
   },
   {
-    title: "Pilates i relaksacja przy świecach",
-    date: { day: "27", month: "listopada", weekday: "piątek", time: "19:00–20:30", price: "100 zł" },
-    text: "Wieczór otwarty dla wszystkich, także dla osób, które jeszcze u nas nie ćwiczyły. Miejsc jest niewiele.",
-    photo: candlePhoto,
-    alt: "Sala wieczorem: maty z kołami do pilatesu, ciepłe światło i świeca przy oknie.",
-    position: "50% 65%",
-    action: { label: "Zapisz się", kind: "phone" },
-    upcoming: true,
-  },
-  {
     title: "Zajęcia na reformerze w duecie",
     tag: "Nowość",
     text: "Na reformerze możesz teraz ćwiczyć we dwoje, z koleżanką, mamą albo partnerem. Mamy dwa reformery, więc ćwiczycie obok siebie.",
@@ -79,6 +68,13 @@ export interface PastEvent {
 }
 
 export const pastEvents: readonly PastEvent[] = [
+  {
+    title: "Pilates i relaksacja przy świecach",
+    day: "27",
+    month: "listopada 2026",
+    detail: "piątek, 19:00–20:30 · w studiu",
+    text: "Wieczór pilatesu i relaksacji przy świecach, otwarty dla wszystkich, także dla osób, które jeszcze u nas nie ćwiczyły.",
+  },
   {
     title: "Pilates & Barre Camp",
     day: "18–20",

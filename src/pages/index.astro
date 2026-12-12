@@ -184,27 +184,31 @@ const featuredClasses = classes.filter(({ id }) =>
   </section>
 
   {/* 5. DLA RODZICÓW */}
-  <section class="split panel">
+  <section class="panel">
     {/*
       No photo of the children's classes exists yet and those need written
       parental consent, so this slot shows the other half of the offer: the
       parent on the reformer while the child dances.
     */}
-    <div class="split-photo">
-      <Photo
-        src={reformerPhoto}
-        alt="Instruktorka klęczy przy reformerze i poprawia ułożenie stopy ćwiczącej."
-        sizes="(max-width: 760px) 100vw, 50vw"
-        position="55% 50%"
-      />
-    </div>
-    <div class="split-text">
-      <h2>Dziecko tańczy, Ty ćwiczysz</h2>
-      <p class="strong-text">
-        Kiedy Twoje dziecko jest na tańcu, możesz wykorzystać ten czas na własne zajęcia na reformerze.
-      </p>
-      <div class="buttons">
-        <Button arrow href={studio.bookingUrl}>Zapisz dziecko</Button>
+    <div class="container photo-split">
+      <div class="arch-frame">
+        <div class="arch-photo">
+          <Photo
+            src={reformerPhoto}
+            alt="Instruktorka klęczy przy reformerze i poprawia ułożenie stopy ćwiczącej."
+            sizes="(max-width: 860px) 90vw, 40vw"
+            position="55% 50%"
+          />
+        </div>
+      </div>
+      <div class="photo-split-text">
+        <h2>Dziecko tańczy, Ty ćwiczysz</h2>
+        <p class="strong-text">
+          Kiedy Twoje dziecko jest na tańcu, możesz wykorzystać ten czas na własne zajęcia na reformerze.
+        </p>
+        <div class="buttons">
+          <Button arrow href={studio.bookingUrl}>Zapisz dziecko</Button>
+        </div>
       </div>
     </div>
   </section>
@@ -325,20 +329,19 @@ const featuredClasses = classes.filter(({ id }) =>
   <section class="faq-wrap">
     <div class="container faq">
       <div class="faq-head">
-        <h2>FAQ</h2>
+        <h2>Pytania</h2>
         <p class="muted">
           Odpowiedzi na najczęstsze pytania o zajęcia i zapisy.
         </p>
       </div>
-      <div class="faq-list">
+      <div class="faq-list folds">
         {
           faq.map((item, index) => (
-            <details class="faq-item" open={index === 0}>
-              <summary class="faq-question">
-                {item.question}
-                <span aria-hidden="true" class="faq-toggle"></span>
-              </summary>
-              <p class="faq-answer">{item.answer}</p>
+            <details class="fold" open={index === 0}>
+              <summary>{item.question}</summary>
+              <div class="fold-body">
+                <p class="strong-text">{item.answer}</p>
+              </div>
             </details>
           ))
         }
@@ -677,36 +680,6 @@ const featuredClasses = classes.filter(({ id }) =>
     min-width: 0;
   }
 
-  /* --- 5. Dla rodziców --- */
-  .split {
-    display: flex;
-    flex-wrap: wrap;
-  }
-
-  .split-photo {
-    position: relative;
-    flex: 1 1 480px;
-    min-height: 460px;
-  }
-
-  /*
-    Taken out of the flow so the tall portrait photo fills the space next to
-    the text instead of setting the section's height itself.
-  */
-  .split-photo :global(.photo-fill) {
-    position: absolute;
-    inset: 0;
-  }
-
-  .split-text {
-    display: flex;
-    flex: 1 1 480px;
-    flex-direction: column;
-    justify-content: center;
-    gap: 18px;
-    padding: clamp(48px, 6vw, 96px) clamp(24px, 6vw, 96px);
-  }
-
   /* --- 6. Dayana i Basia --- */
   .teachers {
     display: flex;
@@ -829,10 +802,9 @@ const featuredClasses = classes.filter(({ id }) =>
     display: none;
   }
 
-  /* Each card keeps its own height; short reviews don't stretch to the longest */
+  /* All cards as tall as the longest, the author line at the bottom of each */
   .marquee-track {
     display: flex;
-    align-items: flex-start;
     gap: 16px;
     width: max-content;
     margin: 0;
@@ -964,41 +936,6 @@ const featuredClasses = classes.filter(({ id }) =>
 
   .faq-contact h3 {
     font-size: 26px;
-  }
-
-  .faq-item {
-    padding-block: 18px;
-    border-top: 1px solid var(--color-border);
-  }
-
-  .faq-item:last-child {
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .faq-question {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    font-size: 18px;
-    font-weight: 700;
-  }
-
-  .faq-toggle {
-    flex-shrink: 0;
-    color: var(--color-accent);
-  }
-
-  .faq-toggle::before {
-    content: "+";
-  }
-
-  .faq-item[open] .faq-toggle::before {
-    content: "−";
-  }
-
-  .faq-answer {
-    margin-top: 10px;
-    color: var(--color-text-strong);
   }
 
   @media (max-width: 840px) {

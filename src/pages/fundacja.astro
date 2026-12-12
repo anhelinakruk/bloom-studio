@@ -4,7 +4,6 @@ import Base from "../layouts/Base.astro";
 import Button from "../components/Button.astro";
 import FoundationData from "../components/FoundationData.astro";
 import Photo from "../components/Photo.astro";
-import PhotoPlaceholder from "../components/PhotoPlaceholder.astro";
 import { studio } from "../data/studio";
 
 import teamPhoto from "../images/dayana-i-basia-3.jpg";
@@ -26,27 +25,31 @@ const goals = ["zajęcia i warsztaty", "obozy i półkolonie", "prowadzenie klub
     </p>
   </section>
 
-  <section class="split panel">
-    <div class="split-photo">
-      <Photo
-        src={teamPhoto}
-        alt="Dwie instruktorki Bloom Studio razem na sali, przed zieloną ścianą."
-        sizes="(max-width: 760px) 100vw, 50vw"
-        position="50% 40%"
-      />
-    </div>
-    <div class="split-text">
-      <h2>Po co jest fundacja</h2>
-      <p class="strong-text">
-        [DO UZUPEŁNIENIA: misja fundacji w 2–3 zdaniach od Dayany, w pierwszej osobie]
-      </p>
-      <p class="strong-text">
-        Fundacja chce, żeby ruch, zwłaszcza taniec i pilates, był na co dzień dostępny dla
-        dzieci, młodzieży i dorosłych. Zajmuje się tym przez:
-      </p>
-      <ul class="goals">
-        {goals.map((goal) => <li>{goal}</li>)}
-      </ul>
+  <section class="panel">
+    <div class="container photo-split">
+      <div class="arch-frame">
+        <div class="arch-photo">
+          <Photo
+            src={teamPhoto}
+            alt="Dwie instruktorki Bloom Studio razem na sali, przed zieloną ścianą."
+            sizes="(max-width: 860px) 90vw, 40vw"
+            position="50% 40%"
+          />
+        </div>
+      </div>
+      <div class="photo-split-text">
+        <h2>Po co jest fundacja</h2>
+        <p class="strong-text">
+          [DO UZUPEŁNIENIA: misja fundacji w 2–3 zdaniach od Dayany, w pierwszej osobie]
+        </p>
+        <p class="strong-text">
+          Fundacja chce, żeby ruch, zwłaszcza taniec i pilates, był na co dzień dostępny dla
+          dzieci, młodzieży i dorosłych. Zajmuje się tym przez:
+        </p>
+        <ul class="goals">
+          {goals.map((goal) => <li>{goal}</li>)}
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -59,11 +62,16 @@ const goals = ["zajęcia i warsztaty", "obozy i półkolonie", "prowadzenie klub
     <Button arrow href={link("/zajecia")} variant="light">Zobacz zajęcia i cennik</Button>
   </section>
 
-  <section class="container camp-wrap">
-    <div class="camp">
+  {/* The one past trip, with the large date from the news timeline; no photo of it yet */}
+  <section class="section-deep">
+    <div class="container camp">
+      <h2 class="camp-title">Wyjazdy</h2>
+      <div class="camp-date">
+        <span class="camp-day">18–20</span>
+        <span class="camp-month">września 2026</span>
+      </div>
       <div class="camp-text">
-        <h2>Wyjazdy</h2>
-        <p class="camp-when"><strong>Pilates &amp; Barre Camp, 18–20 września 2026</strong></p>
+        <h3>Pilates &amp; Barre Camp</h3>
         <p class="strong-text">
           Trzy dni w Pałacu Jugowice, z widokiem na zamek Grodno: codzienny pilates, barre,
           stretching i mobility, relaksacja, sauna i wieczorne ognisko. Uczestniczki nocowały w
@@ -72,9 +80,6 @@ const goals = ["zajęcia i warsztaty", "obozy i półkolonie", "prowadzenie klub
         <div class="buttons">
           <Button arrow href={studio.instagram.url} variant="light">Zdjęcia na Instagramie</Button>
         </div>
-      </div>
-      <div class="camp-photo">
-        <PhotoPlaceholder caption="Zdjęcie: Pilates & Barre Camp" tone="light" />
       </div>
     </div>
   </section>
@@ -95,32 +100,6 @@ const goals = ["zajęcia i warsztaty", "obozy i półkolonie", "prowadzenie klub
 
 <style>
   /* --- Po co jest fundacja --- */
-  .split {
-    display: flex;
-    flex-wrap: wrap;
-  }
-
-  .split-photo {
-    position: relative;
-    flex: 1 1 480px;
-    min-height: 460px;
-  }
-
-  /* Fills the space next to the text instead of setting the height itself */
-  .split-photo :global(.photo-fill) {
-    position: absolute;
-    inset: 0;
-  }
-
-  .split-text {
-    display: flex;
-    flex: 1 1 480px;
-    flex-direction: column;
-    justify-content: center;
-    gap: 18px;
-    padding: clamp(48px, 6vw, 96px) clamp(24px, 6vw, 96px);
-  }
-
   .goals {
     display: flex;
     flex-direction: column;
@@ -142,46 +121,64 @@ const goals = ["zajęcia i warsztaty", "obozy i półkolonie", "prowadzenie klub
     gap: 20px;
     max-width: 720px;
     margin-inline: auto;
-    padding: var(--space-section) var(--space-inline) 0;
+    padding: var(--space-section) var(--space-inline);
     text-align: center;
   }
 
   /* --- Wyjazdy --- */
-  .camp-wrap {
+  .camp {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: 28px clamp(40px, 6vw, 96px);
     padding-block: var(--space-section);
   }
 
-  .camp {
+  .camp-title {
+    grid-column: 1 / -1;
+  }
+
+  .camp-date {
     display: flex;
-    flex-wrap: wrap;
-    overflow: hidden;
-    border-radius: var(--radius-card);
+    flex-direction: column;
+    padding-top: 24px;
+    border-top: 1px solid rgb(247 244 239 / 20%);
+  }
+
+  .camp-day {
+    font-family: var(--font-heading);
+    font-size: clamp(64px, 8vw, 104px);
+    line-height: 1;
+    color: #b9cdb7;
+  }
+
+  .camp-month {
+    margin-top: 10px;
+    font-size: 17px;
+    font-weight: 700;
   }
 
   .camp-text {
     display: flex;
-    flex: 1 1 420px;
     flex-direction: column;
-    justify-content: center;
-    gap: 14px;
-    padding: clamp(24px, 5vw, 72px);
-    background: var(--color-card);
+    align-items: flex-start;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid rgb(247 244 239 / 20%);
   }
 
-  .camp-when {
-    font-size: 18px;
+  .camp-text h3 {
+    font-size: clamp(26px, 2.6vw, 34px);
   }
 
-  .camp-photo {
-    display: grid;
-    flex: 1 1 420px;
-    min-height: 360px;
-  }
-
-  /* Stacked on a phone: a lower photo slot under the text */
   @media (max-width: 760px) {
-    .camp-photo {
-      min-height: 240px;
+    .camp {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .camp-text {
+      padding-top: 0;
+      border-top: 0;
     }
   }
 

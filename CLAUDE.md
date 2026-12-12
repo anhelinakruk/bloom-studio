@@ -131,6 +131,7 @@ Poza zakresem: płatności online, karnety w aplikacji, panel do edycji aktualno
 ## Czego jeszcze brakuje od Dayany
 
 - Potwierdzenie niejasnych pozycji cennika: „Pilates 1x + reformer 1x (190 + 149 1h)”, „Dziecko taniec + mama sprzęt (230 zł karnet + 149 zł/1h)”, czy reformer w duecie 180 zł to cena za osobę
+- Akceptacja naszych szkiców opisów Stretchingu i pilatesu dla kobiet w ciąży (`src/data/classes.ts`, „Na czym polega / Co zyskasz / Dla kogo”), najlepiej jej własne teksty w tym układzie
 - Czas trwania pilatesu na macie, barre i reformera: pola „Czas trwania: [DO UZUPEŁNIENIA]” są przy tych trzech zajęciach na głównej i w pełnej ofercie.
 - Potwierdzenie aktualnego grafiku
 - Logo w dobrej jakości, grafika orchidei
