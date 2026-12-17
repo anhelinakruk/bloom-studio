@@ -54,58 +54,106 @@ const week = [
   },
 ];
 
-// Dayana's price list from "wsad do strony.docx" (12.12.2026), as she wrote it
-const priceGroups = [
+/**
+ * A pass shows, crossed out before its price, what the same classes cost as
+ * single entries (a month counted as 4 weeks): the saving at a glance.
+ */
+/** A label is a name, or a name with a short line under it saying what is included */
+type PriceRow = [label: string | [name: string, detail: string], price: string, regular?: number];
+
+/*
+  Dayana's price list from "wsad do strony.docx" (12.12.2026). The prices are
+  hers; names match the class descriptions above and the labels are shortened
+  so the list can be scanned (agreed with the client 17.12.2026).
+*/
+type PriceCard = { title: string; note?: string; rows: PriceRow[] };
+
+const priceSections: { heading: string; freeFirstClass?: boolean; cards: PriceCard[] }[] = [
   {
-    title: "Barre",
-    rows: [
-      ["Jednorazowe", "70 zł / osoba"],
-      ["Karnet 1x w tygodniu (miesiąc)", "220 zł / osoba"],
-      ["Karnet 2x w tygodniu (miesiąc)", "380 zł / osoba"],
+    heading: "Zajęcia grupowe",
+    freeFirstClass: true,
+    cards: [
+      {
+        title: "Barre",
+        rows: [
+          ["Jednorazowe wejście", "70 zł"],
+          ["Karnet miesięczny, 1×\u00a0w\u00a0tygodniu", "220 zł", 4 * 70],
+          ["Karnet miesięczny, 2×\u00a0w\u00a0tygodniu", "380 zł", 8 * 70],
+        ],
+      },
+      {
+        title: "Klasyczny Pilates i Trening Spokojnego Umysłu",
+        rows: [
+          ["Jednorazowe wejście", "60 zł"],
+          ["Karnet miesięczny, 1×\u00a0w\u00a0tygodniu", "195 zł", 4 * 60],
+          ["Karnet miesięczny, 2×\u00a0w\u00a0tygodniu", "350 zł", 8 * 60],
+        ],
+      },
+      {
+        title: "High Heels",
+        rows: [
+          ["Karnet grupowy", "[DO UZUPEŁNIENIA]"],
+          ["Zajęcia indywidualne", "120 zł / godzina"],
+          ["W duecie lub trio", "200 zł / godzina"],
+        ],
+      },
+      {
+        title: "Taniec dla dzieci",
+        rows: [
+          ["Grupa (do 5 dzieci)", "230 zł / miesiąc"],
+          ["Dziecko w grupie (karnet) + mama na reformerze", "230 zł / miesiąc + 149 zł / godzina"],
+        ],
+      },
+      {
+        title: "Karnety łączone",
+        note: "Karnety miesięczne",
+        rows: [
+          [
+            ["Barre i pilates", "co tydzień 1× barre i 1× pilates (albo spokojny umysł)"],
+            "360 zł",
+            4 * 70 + 4 * 60,
+          ],
+          [
+            ["Barre, pilates i spokojny umysł", "co tydzień 1× barre, 1× pilates i 1× spokojny umysł"],
+            "545 zł",
+            4 * 70 + 4 * 60 + 4 * 60,
+          ],
+        ],
+      },
     ],
   },
   {
-    title: "Pilates mata / Spokojny umysł / Stretching",
-    rows: [
-      ["Jednorazowe", "60 zł / osoba"],
-      ["Karnet 1x w tygodniu (miesiąc)", "195 zł / osoba"],
-      ["Karnet 2x w tygodniu (miesiąc)", "350 zł / osoba"],
-    ],
-  },
-  {
-    title: "Barre + pilates / spokojny umysł",
-    rows: [
-      ["Karnet (miesiąc): 1x barre + 1x pilates / spokojny umysł", "360 zł / osoba"],
-      ["Karnet barre + mata + spokojny umysł (miesiąc)", "545 zł / osoba"],
-    ],
-  },
-  {
-    title: "Reformer (50 min)",
-    note: "Zajęcia indywidualne / duet (reformer + mata / spine corrector / krzesło)",
-    rows: [
-      ["Jednorazowe", "180 zł"],
-      ["Karnet 4 wejścia (4 tygodnie)", "680 zł"],
-    ],
-  },
-  {
-    title: "Karnet + reformer",
-    rows: [
-      ["Pilates mata + 2x reformer (miesiąc)", "510 zł"],
-      ["Barre + 2x reformer (miesiąc)", "540 zł"],
-      ["Barre + pilates + 2x reformer (miesiąc)", "680 zł"],
-      ["Pilates 1x w tygodniu + reformer 1x w tygodniu", "190 zł + 149 zł / 1 h na reformerze"],
-    ],
-  },
-  {
-    title: "High Heels / zajęcia taneczne dla dzieci i młodzieży",
-    rows: [
-      ["Zajęcia indywidualne", "120 zł / godzina"],
-      ["W duecie / trio", "200 zł / godzina"],
-      ["Taniec grupa (5 osób)", "230 zł / miesiąc"],
-      [
-        "Dziecko taniec grupa + mama sprzęt (podczas zajęć tanecznych dziecka)",
-        "230 zł karnet + 149 zł / 1 h na sprzęcie",
-      ],
+    heading: "Reformer i sprzęty",
+    cards: [
+      {
+        title: "Trening indywidualny lub w duecie",
+        note: "Reformer, mata, spine corrector, krzesło",
+        rows: [
+          ["Jednorazowe wejście", "180 zł"],
+          ["Karnet, 4 wejścia w 4 tygodnie", "680 zł", 4 * 180],
+        ],
+      },
+      {
+        title: "Karnety z reformerem",
+        note: "Karnety miesięczne",
+        rows: [
+          [["Pilates i reformer", "co tydzień 1× pilates, w miesiącu 2× reformer"], "510 zł", 4 * 60 + 2 * 180],
+          [["Barre i reformer", "co tydzień 1× barre, w miesiącu 2× reformer"], "540 zł", 4 * 70 + 2 * 180],
+          [
+            ["Barre, pilates i reformer", "co tydzień 1× barre i 1× pilates, w miesiącu 2× reformer"],
+            "680 zł",
+            4 * 70 + 4 * 60 + 2 * 180,
+          ],
+          [
+            [
+              "Pilates i reformer co tydzień",
+              "co tydzień 1× pilates i 1× reformer (190 zł + 149 zł za każdy trening na reformerze)",
+            ],
+            "786 zł",
+            4 * 60 + 4 * 180,
+          ],
+        ],
+      },
     ],
   },
 ];
@@ -113,7 +161,7 @@ const priceGroups = [
 const notes = [
   "Na zajęciach jest maksymalnie sześć osób, w tańcu dla dzieci pięcioro.",
   "Grupa rusza, gdy zapiszą się co najmniej cztery osoby.",
-  "Pierwsze zajęcia grupowe są bezpłatne, także taniec dla dzieci. Zajęcia indywidualne na sprzęcie lub dla kobiet w ciąży nie wliczają się w promocję.",
+  "Pierwsze zajęcia grupowe są bezpłatne, także taniec dla dzieci. Zajęcia indywidualne na sprzęcie i treningi dla kobiet w ciąży nie wliczają się w promocję.",
   "Okres wypowiedzenia wynosi dwa tygodnie.",
   "Co zabrać: wygodny strój.",
   "Odwołanie zajęć: można zgłosić nieobecność maksymalnie 3 godziny przed zajęciami, nieobecność można odrobić w ciągu dwóch tygodni na dowolnych zajęciach.",
@@ -122,7 +170,7 @@ const notes = [
 
 <Base
   title="Zajęcia i cennik – Bloom Studio by Dayana"
-  description="Pilates na macie i na reformerze, indywidualny pilates dla kobiet w ciąży, barre, stretching i taniec w Szewcach pod Wrocławiem. Opisy zajęć i ceny."
+  description="Pilates na macie i na reformerze, pilates dla kobiet w ciąży, barre, stretching i taniec w Szewcach pod Wrocławiem. Opisy zajęć i ceny."
 >
   {/*
     Text and photo side by side. The free first class is the main offer, so
@@ -298,26 +346,56 @@ const notes = [
     <div class="container info">
       <div class="section-head">
         <h2 id="cennik">Cennik</h2>
-        <p class="muted">Pierwsze zajęcia grupowe: <strong>0 zł</strong></p>
       </div>
-      <div class="price-grid">
-        {
-          priceGroups.map((group) => (
-            <div class="price-card">
-              <h3 class="price-title">{group.title}</h3>
-              {group.note && <p class="price-note">{group.note}</p>}
-              <dl class="prices">
-                {group.rows.map(([label, value]) => (
-                  <div class="price-row">
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
+      {
+        priceSections.map((section) => (
+          <div class="price-section">
+            <h3 class="price-section-title">{section.heading}</h3>
+            {section.freeFirstClass && (
+              <div class="free-first">
+                <span>Pierwsze zajęcia grupowe</span>
+                <strong>0 zł</strong>
+              </div>
+            )}
+            <div class="price-grid">
+              {section.cards.map((card) => (
+                <div class="price-card">
+                  <h4 class="price-title">{card.title}</h4>
+                  {card.note && <p class="price-note">{card.note}</p>}
+                  <dl class="prices">
+                    {card.rows.map(([label, value, regular]) => (
+                      <div class="price-row">
+                        <dt>
+                          {typeof label === "string" ? (
+                            label
+                          ) : (
+                            <>
+                              {label[0]}
+                              <span class="row-detail">{label[1]}</span>
+                            </>
+                          )}
+                        </dt>
+                        <dd>
+                          {regular ? (
+                            <>
+                              <s class="was" aria-label={`zamiast ${regular} zł za wejścia jednorazowe`}>
+                                {regular} zł
+                              </s>
+                              <span class="now">{value}</span>
+                            </>
+                          ) : (
+                            value
+                          )}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              ))}
             </div>
-          ))
-        }
-      </div>
+          </div>
+        ))
+      }
       <div class="info-block">
         <h2>Dobrze wiedzieć</h2>
         <ul class="notes">
@@ -705,11 +783,42 @@ const notes = [
     flex: 1 1 100%;
   }
 
+  .price-section {
+    display: flex;
+    flex: 1 1 100%;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .price-section-title {
+    font-size: clamp(26px, 2.6vw, 32px);
+  }
+
+  /* The strongest argument for a newcomer, styled like a price row */
+  .free-first {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 28px;
+    background: var(--color-accent);
+    border-radius: var(--radius-card);
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .free-first strong {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1;
+  }
+
   .price-grid {
     display: grid;
-    flex: 1 1 100%;
     /* Two cards a row: the package names are long and need the width */
     grid-template-columns: repeat(auto-fill, minmax(min(480px, 100%), 1fr));
+    align-items: start;
     gap: 16px;
   }
 
@@ -723,7 +832,10 @@ const notes = [
   }
 
   .price-title {
+    margin: 0;
+    font-family: var(--font-heading);
     font-size: 24px;
+    font-weight: 400;
   }
 
   .price-note {
@@ -753,6 +865,33 @@ const notes = [
     margin: 0;
     font-weight: 700;
     text-align: right;
+  }
+
+  .row-detail {
+    display: block;
+    color: var(--color-text-subtle);
+    font-size: 14px;
+  }
+
+  /* The single-entry total, crossed out before a pass price */
+  .was {
+    margin-right: 8px;
+    color: var(--color-text-subtle);
+    font-weight: 400;
+    text-decoration-color: var(--color-accent);
+  }
+
+  /* Phone: the crossed-out price sits above, so the price itself stays on one line */
+  @media (max-width: 600px) {
+    .now {
+      white-space: nowrap;
+    }
+
+    .was {
+      display: block;
+      margin-right: 0;
+      font-size: 14px;
+    }
   }
 
   .notes {

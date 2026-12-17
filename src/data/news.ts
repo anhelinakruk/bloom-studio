@@ -39,7 +39,7 @@ export const news: readonly NewsItem[] = [
   {
     title: pregnancyPilates.name,
     tag: "Nowość",
-    text: "Wprowadzamy indywidualne treningi pilatesu dla kobiet w ciąży. To propozycja dla przyszłych mam, które chcą zadbać o ruch i dobre samopoczucie.",
+    text: "Wprowadzamy treningi pilatesu dla kobiet w ciąży. To propozycja dla przyszłych mam, które chcą zadbać o ruch i dobre samopoczucie.",
     photo: pregnancyPilates.photo,
     alt: pregnancyPilates.alt,
     action: { label: "O zajęciach", kind: "link", href: `/zajecia#${pregnancyPilates.id}` },

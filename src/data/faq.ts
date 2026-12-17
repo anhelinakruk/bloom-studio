@@ -16,7 +16,7 @@ export const faq: readonly FaqItem[] = [
   {
     question: "Ile kosztują pierwsze zajęcia?",
     answer:
-      "Pierwsze zajęcia grupowe są bezpłatne, również taniec dla dzieci. Oferta nie obejmuje reformera ani indywidualnych treningów dla kobiet w ciąży.",
+      "Pierwsze zajęcia grupowe są bezpłatne, również taniec dla dzieci. Oferta nie obejmuje reformera ani treningów dla kobiet w ciąży.",
   },
   {
     question: "Ile osób jest na zajęciach?",

@@ -15,6 +15,7 @@ Szablonowe, przesłodzone strony wyglądają tanio. Dlatego:
 - Konkrety zamiast haseł („najwyżej sześć osób”, „pierwszy budynek, sala na pierwszym piętrze”, „termin ustalamy SMS-em”).
 - Zakazane: emoji w treści, kafelki z ikonkami, małe napisy WIELKIMI LITERAMI nad każdym nagłówkiem, słowa typu „odkryj”, „wyjątkowy”, „przestrzeń”, „harmonia”, „podróż”, myślniki zamiast przecinków, zmyślone liczby i opinie.
 - Nie wymyślaj faktów. Czego nie wiemy, oznacz jako [DO UZUPEŁNIENIA].
+- Teksty o Dayanie i Basi na stronie są zaakceptowane (17.12.2026).
 - Teksty Dayany w pierwszej osobie, tak jak pisze na Instagramie. Zwracamy się do klientki na „Ty”.
 - Ograniczamy wezwania do kontaktu (uwaga użytkowniczki z 12.11.2026): opisy mają informować, bez dopisków „napisz do nas”, „zadzwoń”, „skontaktuj się z nami”. Zapowiedzi odsyłają do szczegółów oferty. Bezpośredni kontakt zostaje przy umawianiu zajęć indywidualnych, zapisach na wydarzenia, formularzu i danych kontaktowych. Na stronie głównej usunięto końcowe zaproszenie do zapisów, żeby nie powtarzać informacji z „Jak zacząć”; newsletter pozostaje osobno.
 - Wzory, które klientce się podobają: pilatesflow.pl (jasno, przestrzennie, bloki zdjęcie + tekst, zaokrąglone przyciski, wyśrodkowane nagłówki) i pilangopilates.com/zajecia-grupowe (proste karty zajęć, kroki „jak zacząć”, FAQ, zwykły język). Nie kopiujemy ich tekstów.
@@ -33,14 +34,21 @@ Szablonowe, przesłodzone strony wyglądają tanio. Dlatego:
 - Prowadzi: Fundacja Bloom Studio by Dayana, ul. Ludwika Rydygiera 44/1B, 50-249 Wrocław, KRS 0001238676, REGON 544620945, NIP do potwierdzenia. Fundacja zarejestrowana 27.04.2026. Cele: popularyzacja sportu (zwłaszcza tańca i pilatesu) wśród dzieci, młodzieży i dorosłych, zajęcia, warsztaty, obozy, półkolonie, prowadzenie klubu sportowego.
 - Instruktorki (dwie, równorzędne, Dayana lekko wyróżniona jako założycielka):
   - Dayana Radzimowska: założycielka; pilates mata i reformer, barre, high heels, taniec 10–13 lat; poniedziałki i środy. Certyfikaty: kurs instruktorski Barre, Pilates Reformer I i III (Dayana ma ich więcej, lista do uzupełnienia). O sobie (jej tekst, 11.11.2026): taniec od dzieciństwa, uczy tańca dzieci i kobiety; na co dzień Account Manager w branży IT; pasjonatka sportu; mama; Bloom stworzyła z myślą o kobietach, dla ciała i ducha, z chęci ciągłego rozwoju.
-  - Barbara (Basia) Witkowska: pilates, stretching, Trening Spokojnego Umysłu, taniec 6–8 lat; wtorki i czwartki. O niej (post „Dołączyła do nas Basia”): zaczynała od tańca, do dziś tańczy high heels, inspiracje z tańca przenosi na zajęcia; pilates pokochała, szukając ruchu łączącego pracę z ciałem i uważność; regularnie bierze udział w szkoleniach.
-- Grupy do 6 osób (taniec dzieci do 5). Grupa rusza od 4 zapisanych osób. Bezpłatny jest wyłącznie pierwszy udział w zajęciach grupowych (także taniec dzieci). Oferta nie obejmuje reformera (indywidualnie ani w duecie) ani indywidualnych treningów pilatesu dla kobiet w ciąży, zgodnie z potwierdzeniem użytkowniczki z 12.11.2026. Każde hasło o bezpłatnych pierwszych zajęciach musi jasno wskazywać zajęcia grupowe.
+  - Barbara (Basia) Witkowska: pilates, Trening Spokojnego Umysłu (to są zajęcia ze stretchingiem, w aplikacji oznaczone „Stretching”; osobnych zajęć Stretching nie ma, potwierdzenie użytkowniczki z 17.12.2026), taniec 6–8 lat; wtorki i czwartki. O niej (post „Dołączyła do nas Basia”): zaczynała od tańca, do dziś tańczy high heels, inspiracje z tańca przenosi na zajęcia; pilates pokochała, szukając ruchu łączącego pracę z ciałem i uważność; regularnie bierze udział w szkoleniach.
+- Cennik na /zajecia: dwie grupy (Zajęcia grupowe z High Heels i tańcem dzieci jako osobnymi kartami, Reformer i sprzęty), nazwy jak w opisach zajęć, skrócone etykiety, bez dopisków „za osobę”, przy karnetach przekreślona suma wejść jednorazowych (4 tygodnie w miesiącu). Ceny Dayany bez zmian (17.12.2026).
+- Karnet za 545 zł: co tydzień 1× barre, 1× pilates i 1× spokojny umysł (użytkowniczka, 17.12.2026).
+- Karnety z reformerem: pilates i barre po 1× w tygodniu, reformer 2× w miesiącu (użytkowniczka, 17.12.2026). „Pilates 1× + reformer 1× w tygodniu” pokazany jako 786 zł/miesiąc = 190 zł karnet na pilates + 4 × 149 zł za reformer (założenie, do potwierdzenia przez Dayanę).
+- Reformer jednorazowo: 180 zł za osobę, także w duecie (17.12.2026).
+- Dziecko taniec + mama sprzęt: 230 zł miesięczny karnet dziecka + 149 zł za godzinę mamy na reformerze (wersja użytkowniczki z 17.12.2026, do potwierdzenia przez Dayanę).
+- Wszystkie zajęcia grupowe (także taniec dzieci) trwają 55 minut (potwierdzenie użytkowniczki z 17.12.2026), trening na sprzętach 50 minut.
+- Grupy do 6 osób (taniec dzieci do 5). Grupa rusza od 4 zapisanych osób. Bezpłatny jest wyłącznie pierwszy udział w zajęciach grupowych (także taniec dzieci). Oferta nie obejmuje reformera (indywidualnie ani w duecie) ani treningów pilatesu dla kobiet w ciąży, zgodnie z potwierdzeniem użytkowniczki z 12.11.2026. Każde hasło o bezpłatnych pierwszych zajęciach musi jasno wskazywać zajęcia grupowe.
 - Dwa reformery: zajęcia indywidualne albo we dwoje, termin ustalany SMS-em lub telefonicznie (potwierdzenie użytkowniczki z 12.11.2026). Grafik online służy do zapisów na zajęcia grupowe.
 - Pod cennikiem na /zajecia zaproszenie do zapisów jest minimalistycznym wierszem na tle sekcji cennika, z niewielkim nagłówkiem i jednym przyciskiem „Grafik zajęć grupowych”. Reformer ma dyskretny dopisek z linkiem SMS i numerem telefonu. Bez osobnej sekcji, dużego zielonego banera ani dodatkowych dużych przycisków.
-- Indywidualne treningi pilatesu dla kobiet w ciąży: nowa oferta z posta na Facebooku przesłanego przez użytkowniczkę 12.11.2026. Szczegóły przez kontakt ze studiem. Cena, terminy, prowadząca i sprzęt (mata/reformer) nie zostały podane, nie dopisujemy ich. Informacja jest na stronie głównej, w ofercie zajęć i w aktualnościach.
+- Treningi pilatesu dla kobiet w ciąży (to nie są zajęcia indywidualne, poprawka użytkowniczki z 17.12.2026): nowa oferta z posta na Facebooku przesłanego przez użytkowniczkę 12.11.2026. Szczegóły przez kontakt ze studiem. Cena, terminy, prowadząca i sprzęt (mata/reformer) nie zostały podane, nie dopisujemy ich. Informacja jest na stronie głównej, w ofercie zajęć i w aktualnościach.
 - Rodzice mogą ćwiczyć na sprzęcie, gdy dziecko ma taniec.
 - Eventy: Pilates i relaksacja przy świecach, pt. 27.11.2026, 19:00–20:30, 100 zł, zapisy tel./SMS. We wrześniu był Pilates & Barre Camp (18–20.09.2026, pt.–nd.): Pałac Jugowice z widokiem na zamek Grodno; codzienny pilates, barre, stretching i mobility, relaksacja, sauna, wieczorne ognisko; pokoje 2-osobowe z klimatyzacją, śniadania, lunch, kolacja, przerwy kawowe, upominek dla uczestniczek, dojazd we własnym zakresie (z posta z 8 maja). 31.07.2026 (pt.), 16:00–19:00: Pilates i malowanie przy winie w ogrodzie studia, 150 zł. Nowość z Instagrama: zajęcia na reformerze w duecie (zapisy tel. 535 223 228). Wszystko to jest w `src/data/news.ts` (aktualności + poprzednie wydarzenia).
-- Prawdziwa opinia z Google, pełny polski oryginał (poprawiona tylko spacja przed przecinkiem): „Pierwszy raz na pilatesie, więc nie do końca wiedziałam czego się spodziewać. Okazało się, że zajęcia prowadzone są w bardzo kameralnej atmosferze z bardzo miłą prowadzącą Dayną, która pomaga i tłumaczy dokładnie, aby prawidłowo wykonywać wszystkie ćwiczenia. Polecam dla ciała i ducha.” Autorka: Katarzyna P., 5 gwiazdek, ok. rok temu. Na stronie „Katarzyna P.”, zgoda autorki do potwierdzenia.
+- Prawdziwa opinia z Google, pełny polski oryginał (poprawiona tylko spacja przed przecinkiem): „Pierwszy raz na pilatesie, więc nie do końca wiedziałam czego się spodziewać. Okazało się, że zajęcia prowadzone są w bardzo kameralnej atmosferze z bardzo miłą prowadzącą Dayną, która pomaga i tłumaczy dokładnie, aby prawidłowo wykonywać wszystkie ćwiczenia. Polecam dla ciała i ducha.” Autorka: Katarzyna P., 5 gwiazdek, ok. rok temu. Na stronie „Katarzyna P.”.
+- O zgody autorek opinii nie pytamy, a informacji o weryfikacji opinii (wymóg Omnibus) pod opiniami nie ma, decyzje użytkowniczki z 17.12.2026.
 - Pozostałe opinie z Google (wszystkie 5 gwiazdek, teksty w `src/data/reviews.ts`, bez emoji): Agnieszka S., Kasandra S., Magdalena S., Ola G., Marta R. Na stronie zawsze imię + inicjał, nigdy pełne nazwisko. Wizytówka Google: ocena 5,0, 29 opinii (stan 11.11.2026), link `https://www.google.com/maps?cid=12910891992771233045`.
 - Styl marki: kremowo-beżowy, szałwiowa zieleń (zielona ściana z okrągłym logo BLOOM w sali), szeryfowe logo, rysunki orchidei w postach.
 
@@ -102,7 +110,7 @@ Plik `bloom-strona-glowna.html` to wzór 1:1. Kolejność sekcji:
 4. Liczebniki: „2 wolnych miejsc stałych” → „2 wolne miejsca stałe” (1 miejsce, 2–4 miejsca, 5+ miejsc, 12–14 miejsc).
 5. Branding: zmienić „Studio Pilates & Barre” na „Bloom Studio by Dayana”, prawdziwe logo, tytuł karty.
 6. Data w okienku zapisu „2026-11-09” → „pon., 9 listopada”.
-7. Etykieta „Stretching” przy Treningu Spokojnego Umysłu do poprawy.
+7. Etykieta „Stretching” przy Treningu Spokojnego Umysłu: zostaje, bo to te same zajęcia (17.12.2026).
 8. Stopka z linkiem do strony, kontaktem i polityką prywatności. Znaczek „Edit with Lovable” znika na płatnym planie.
 9. Miły dodatek na później: lista rezerwowa przy pełnych zajęciach.
 
@@ -111,6 +119,8 @@ Plik `bloom-strona-glowna.html` to wzór 1:1. Kolejność sekcji:
 - Wersja robocza: GitHub Pages, repozytorium `anhelinakruk/bloom-studio`, adres https://anhelinakruk.github.io/bloom-studio/. Publikuje się sama po każdym wysłaniu na `main` (`.github/workflows/deploy.yml`).
 - Strona jest pod podkatalogiem, dlatego `base: "/bloom-studio"` w `astro.config.mjs`, a wszystkie wewnętrzne linki idą przez `link()` z `src/data/link.ts`. Nowe linki też muszą przez nią iść.
 - Google zablokowane (`allowSearchEngines: false` w `src/data/studio.ts`) do czasu publikacji na docelowej domenie.
+- Okresy przechowywania w polityce prywatności: pytania rok od ostatniej wiadomości, zapisy przez czas uczęszczania i rok po (17.12.2026); Dayana musi co jakiś czas ręcznie usuwać stare zgłoszenia w aplikacji.
+- W dniu publikacji: wpisać datę „Obowiązuje od” w `/polityka-prywatnosci`.
 - Przy przejściu na własną domenę: w `astro.config.mjs` zmienić `site` na domenę i `base` na `"/"`, włączyć `allowSearchEngines`.
 
 ## Plan pracy
@@ -130,16 +140,16 @@ Poza zakresem: płatności online, karnety w aplikacji, panel do edycji aktualno
 
 ## Czego jeszcze brakuje od Dayany
 
-- Potwierdzenie niejasnych pozycji cennika: „Pilates 1x + reformer 1x (190 + 149 1h)”, „Dziecko taniec + mama sprzęt (230 zł karnet + 149 zł/1h)”, czy reformer w duecie 180 zł to cena za osobę
-- Akceptacja naszych szkiców opisów Stretchingu i pilatesu dla kobiet w ciąży (`src/data/classes.ts`, „Na czym polega / Co zyskasz / Dla kogo”), najlepiej jej własne teksty w tym układzie
-- Czas trwania pilatesu na macie, barre i reformera: pola „Czas trwania: [DO UZUPEŁNIENIA]” są przy tych trzech zajęciach na głównej i w pełnej ofercie.
+- Cena karnetu grupowego High Heels; czy ceny zajęć indywidualnych (120 zł/h) i w duecie/trio (200 zł/h) dotyczą High Heels, tańca dzieci czy obu (w cenniku są przy High Heels)
+- Potwierdzenie niejasnych pozycji cennika: „Pilates 1x + reformer 1x (190 + 149 1h)”; czy karnet reformer 4 wejścia (680 zł) jest za osobę
+- Akceptacja naszego szkicu opisu pilatesu dla kobiet w ciąży (`src/data/classes.ts`, „Na czym polega / Co zyskasz / Dla kogo”), najlepiej jej własny tekst w tym układzie
 - Potwierdzenie aktualnego grafiku
+- Pilates dla kobiet w ciąży: czy to zajęcia grupowe, kiedy się odbywają, kto prowadzi, czy zapis przez grafik online, czy pierwsze zajęcia są bezpłatne
+- Czy w ofercie i cenniku nazywać czwartkowe zajęcia wspólnie, np. „Trening Spokojnego Umysłu / Stretching”, skoro w aplikacji mają etykietę „Stretching”
 - Logo w dobrej jakości, grafika orchidei
 - Zdjęcia: sala (do hero), zajęcia, Dayana, Basia (ten sam dzień i światło), dzieci za zgodą rodziców, wieczór przy świecach
-- Zgoda Basi na tekst o niej w pierwszej osobie (przerobiony z posta „Dołączyła do nas Basia”), lista jej szkoleń, jeśli chce
-- Akceptacja Dayany dla przerobionego tekstu o niej (strona główna i /instruktorki)
+- Lista szkoleń Basi, jeśli chce je pokazać (tekst o niej jest zaakceptowany)
 - Misja fundacji w 2–3 zdaniach, opis klubu sportowego
-- Zgoda autorek opinii na podpis imieniem i inicjałem (Katarzyna P., Agnieszka S., Kasandra S., Magdalena S., Ola G., Marta R.)
 - NIP fundacji
 - Newsletter: konto MailerLite na maila studia (grupa „Newsletter”, formularz embedded z double opt-in) i kod formularza; adres wysyłki wpisać w `newsletterFormUrl` w `src/data/studio.ts`
 - Zatwierdzenie szkicu polityki prywatności (`/polityka-prywatnosci`, miejsca [DO UZUPEŁNIENIA]), najlepiej z kimś, kto zna RODO

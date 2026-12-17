@@ -13,7 +13,6 @@ import matPhoto from "../images/dayana-cwiczy.jpg";
 import barrePhoto from "../images/dayana-basia-barre.jpg";
 import reformerPhoto from "../images/dayana-na-reformerze.jpg";
 import stretchingPhoto from "../images/basia-cwiczy-na-macie.jpg";
-import eveningPhoto from "../images/reformery-przy-lampkach.jpg";
 import ballPhoto from "../images/pilka-przy-drazku.jpg";
 
 /** A benefit line: an optional bold lead, then the rest of the sentence */
@@ -50,12 +49,11 @@ export type ClassItem = {
 export const pregnancyPilates = {
   id: "pilates-w-ciazy",
   name: "Pilates dla kobiet w ciąży",
-  who: "Treningi indywidualne",
-  text: "Indywidualne treningi pilatesu dla przyszłych mam, które chcą zadbać o ruch i dobre samopoczucie w czasie ciąży.",
+  text: "Treningi pilatesu dla przyszłych mam, które chcą zadbać o ruch i dobre samopoczucie w czasie ciąży.",
   // Our draft, not Dayana's: waiting for her approval
   details: {
     about: [
-      "Trening jeden na jeden, dopasowany do etapu ciąży i do tego, jak się czujesz danego dnia. Skupiamy się na oddechu, łagodnym wzmacnianiu mięśni i ustawieniu ciała.",
+      "Ćwiczenia dopasowane do etapu ciąży i do tego, jak się czujesz danego dnia. Skupiamy się na oddechu, łagodnym wzmacnianiu mięśni i ustawieniu ciała.",
     ],
     benefits:
       "Silniejsze plecy i lepsza postawa, gdy brzuch rośnie, spokojniejszy oddech i ruch, po którym czujesz się lepiej.",
@@ -92,7 +90,7 @@ export const classes: readonly ClassItem[] = [
     name: "Klasyczny Pilates",
     format: "Mata + drobny sprzęt",
     when: "pon., wt., śr., czw.",
-    duration: "[DO UZUPEŁNIENIA]",
+    duration: "55 minut",
     who: "Prowadzą: Dayana i Basia",
     text: "Mądry ruch u podstaw. Zbuduj silne centrum, odciąż kręgosłup i odzyskaj lekkość w codziennym funkcjonowaniu.",
     details: {
@@ -129,7 +127,7 @@ export const classes: readonly ClassItem[] = [
     name: "Barre",
     format: "Trening przy drążku baletowym",
     when: "pon. 19:00, śr. 18:00 i 19:00",
-    duration: "[DO UZUPEŁNIENIA]",
+    duration: "55 minut",
     who: "Prowadzi: Dayana",
     text: "Siła, stabilizacja i smukła sylwetka. Trening inspirowany baletem, stworzony dla każdego – bez konieczności posiadania doświadczenia tanecznego.",
     details: {
@@ -166,9 +164,11 @@ export const classes: readonly ClassItem[] = [
   pregnancyPilates,
   {
     name: "Trening Spokojnego Umysłu",
+    // In the booking app this class is labelled "Stretching": it is the same class
     format: "Body & Mind / Relaksacja w ruchu",
     when: "czw. 20:00",
     who: "Prowadzi: Basia",
+    duration: "55 minut",
     text: "Zwolnij tempo, rozluźnij napięcia i odzyskaj równowagę po intensywnym dniu.",
     details: {
       about: [
@@ -179,24 +179,6 @@ export const classes: readonly ClassItem[] = [
       forWhom:
         "Dla osób przemęczonych, żyjących w ciągłym biegu, zmagających się ze stresem lub szukających łagodnego, kojącego wejścia w świat ruchu.",
     },
-    photo: eveningPhoto,
-    alt: "Sala wieczorem, reformery w świetle girland z lampkami.",
-  },
-  {
-    name: "Stretching",
-    when: "czw., godzina [DO UZUPEŁNIENIA]",
-    who: "Prowadzi: Basia",
-    text: "Rozciąganie i mobilność w spokojnym tempie. Nie musisz być rozciągnięta, żeby zacząć.",
-    // Our draft, not Dayana's: waiting for her approval
-    details: {
-      about: [
-        "Spokojne rozciąganie całego ciała i ćwiczenia na ruchomość stawów. Pracujemy z oddechem, a każdą pozycję robisz w swoim zakresie ruchu, bez szarpania i bez bólu.",
-      ],
-      benefits:
-        "Bardziej elastyczne mięśnie, swobodniejszy ruch w biodrach, barkach i kręgosłupie, mniej napięcia po dniu przy biurku i lepsza regeneracja po innych treningach.",
-      forWhom:
-        "Dla każdego, także dla osób, które dziś nie sięgają dłońmi do podłogi. Dobre uzupełnienie pilatesu i barre.",
-    },
     photo: stretchingPhoto,
     alt: "Instruktorka rozciąga się w łuku na macie, przed zieloną ścianą z logo Bloom.",
   },
@@ -205,6 +187,7 @@ export const classes: readonly ClassItem[] = [
     format: "Taniec na obcasach",
     when: "pon. 20:00",
     who: "Prowadzi: Dayana",
+    duration: "55 minut",
     text: "Kobiecość, gracja i pewność siebie w bezpiecznej, wspierającej atmosferze.",
     details: {
       about: [
@@ -221,6 +204,7 @@ export const classes: readonly ClassItem[] = [
     name: "Zajęcia taneczne dla dzieci",
     when: "6–8 lat: wt. 17:00 (Basia), 10–13 lat: pon. 17:00 (Dayana)",
     who: "Prowadzą: Basia i Dayana",
+    duration: "55 minut",
     text: "Radość z ruchu, zdrowa postawa i rozwój koordynacji od najmłodszych lat.",
     details: {
       about: [
